@@ -22,7 +22,7 @@
   .sh span{font-size:13px;background:#f2f4f7;color:#475467;border-radius:99px;padding:1px 9px}
   .sh small{font-size:12px;color:var(--mute);font-weight:400}
   .sh.soon{border-color:#f79009}.sh.open{border-color:#12b76a}.sh.ongoing{border-color:#0ea5e9}.sh.unknown{border-color:#fdb022}
-  .card{min-width:0;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,#d0d5dd);border-radius:14px;padding:12px;cursor:pointer;display:flex;flex-direction:column;min-height:218px;transition:box-shadow .15s,transform .15s}
+  .card{min-width:0;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,#d0d5dd);border-radius:14px;padding:12px;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
   .card:hover{box-shadow:0 4px 14px rgba(16,24,40,.1);transform:translateY(-2px)}
   .card[data-st=open]{--c:#12b76a;background:#f3fbf6} .card[data-st=soon]{--c:#f79009;background:#fffaf0} .card[data-st=ongoing]{--c:#0ea5e9} .card[data-st=unknown]{--c:#fdb022} .card[data-st=closed]{--c:#d0d5dd;opacity:.7}
   .top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;font-size:12px;color:var(--mute)}
@@ -30,10 +30,10 @@
   .tag.open{background:#d1fadf;color:var(--ok)} .tag.closed{background:#f2f4f7;color:#98a2b3}
   .tag.ongoing{background:#e0f2fe;color:#075985} .tag.soon{background:#fff4e6;color:var(--warn)} .tag.unknown{background:#fef0c7;color:var(--warn)}
   .card h3{margin:0 0 6px;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .agency{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .key{margin-top:auto;padding-top:8px;font-size:13px}
-  .key small{display:block;color:var(--mute);font-size:11px;margin-top:4px}
-  .key b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+  .agency{font-size:12px;color:var(--mute)}
+  .due{font-size:13px;color:var(--mute);margin-bottom:6px}
+  .card[data-st=soon] .due{color:var(--warn);font-weight:700}
+  .amt{margin-top:auto;padding-top:8px;font-size:18px;font-weight:700}
   #modal{display:none;position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:9;align-items:flex-end;justify-content:center}
   #modal.on{display:flex}
   #sheet{background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px 28px}
@@ -150,24 +150,35 @@ function render(){
   const hidden = rows.filter(p => stateOf(p) === "closed").length;
   const shown = showClosed ? rows : rows.filter(p => stateOf(p) !== "closed");
   $("count").textContent = `顯示 ${shown.length} 筆` + (!showClosed && hidden ? `（另有 ${hidden} 筆已截止，勾選上方即可查看）` : "");
-  const short = (v, n) => { v = NA(v); return v ? (v.length > n ? v.slice(0,n) + "…" : v) : '<span class="na">待查核</span>'; };
   CUR = shown;
-  const tile = (p, i) => {
-    const st = stateOf(p);
-    const when = p.deadline_iso ? "截止 " + p.deadline_iso : (p.period ? short(p.period, 30) : '<span class="na">待查核</span>');
-    return `<div class="card" data-st="${st}" data-i="${i}">
-      <div class="top"><span class="tag ${st}">${STATE_LABEL[st]}</span><span>${esc(p.level.replace("地方／","").replace("中央／","中央・"))}</span></div>
+  const tile = (p, i) => `<div class="card" data-st="${stateOf(p)}" data-i="${i}">
+      <div class="due">截止 ${esc(shortDeadline(p))}</div>
       <h3>${esc(p.name)}</h3>
-      <div class="agency">${esc(p.agency)}</div>
-      <div class="key"><small>補助額度</small><b>${short(p.amount, 40)}</b><small>申請／展期</small><b>${when}</b></div>
+      <div class="amt">${esc(shortAmount(p))}</div>
     </div>`;
-  };
   const SECTIONS = [["soon","即將截止","30 天內截止"],["open","受理中","目前可申請"],["ongoing","常態／依公告","全年或依梯次公告"],["unknown","待查核","資料還在確認中"],["closed","已截止","保留作為參考"]];
   const idx = new Map(shown.map((p,i)=>[p,i]));
   $("list").innerHTML = SECTIONS.map(([k,title,desc]) => {
     const g = shown.filter(p => stateOf(p) === k); if(!g.length) return "";
     return `<section class="sec"><h2 class="sh ${k}">${title}<span>${g.length}</span><small>${desc}</small></h2><div class="grid">${g.map(p => tile(p, idx.get(p))).join("")}</div></section>`;
   }).join("") || '<div class="card" style="min-height:0">沒有符合的結果，試試放寬篩選條件。</div>';
+}
+const SHORT = {"CENTRAL-TRADE-COMPANY-2027-01": ["新創／新南向農業全年上限40萬元；其他全年40–", "40–80 萬元／年"], "CENTRAL-TRADE-ASSOC-2027-H1": ["依展覽國家／地區、攤位及計畫審查；公告附件載明上", "依審查核定"], "CENTRAL-TRADE-ASSOC-RECURRING": ["依公告及審查核定；本期公告未在頁面摘要列出固定單", "依審查核定"], "CENTRAL-TRADE-FAQ": ["企業每攤位9平方公尺上限12萬元；每增1攤位增1", "12–16 萬元／展"], "CENTRAL-TRADE-OVERSEAS-MARKET": ["單一企業每案最高500萬元；多家聯合每案最高2,", "最高 500–2,000 萬元"], "HCCG-EXHIBIT-2026": ["最高12萬元；最高不超過補助項目總經費50%；每", "最高 12 萬元"], "CHCG-EXHIBIT-2026": ["每家每次5萬元；同一年度限1次；計畫總經費600", "5 萬元／次"], "NTPC-EXHIBIT-2027-H1": ["依梯次及個案審查核定；以申請辦法為準", "依審查核定"], "TAINAN-EXHIBIT-2026": ["待從申請須知確認；目前官方摘要確認為獎勵參展計畫", "未公告"], "SME-GCAMP-2026": ["提供國際課程、顧問、商務媒合及國際鏈結；金額不適", "非現金補助"], "SME-STARTUP-EXHIBITION-2026": ["依個別子計畫公告；本筆不推估金額", "依子計畫公告"], "FINDIT-EXHIBITION-2026-27": ["不適用", "非現金補助"], "TAICCA-SPRING-2027": ["未知", "未公告"], "TPE-BIO-2027": ["未知", "未公告"], "TYCG-TOKYO-FOOD-2027": ["未知", "未公告"], "MINUS-1208-02": ["未公開/待確認；公告稱參展經費分攤另案通知入選廠", "未公告"], "MINUS-1208-03": ["非公告現金補助；參展費、差旅費、展位或裝潢費是否", "非現金補助"], "MINUS-1208-04": ["補助不得超過申請計畫總經費50%；每家核定金額未", "經費 50% 以內"], "MINUS-1208-05": ["公司或商業：國外展每展每攤最高新臺幣3萬元、最多", "最高 6–60 萬元"], "MINUS-1208-07": ["每案不超過新臺幣60萬元；補助比例原則不超過計畫", "最高 60 萬元"], "MINUS-1208-11": ["國外展覽：個別廠商每案最高新臺幣8萬元；直接或間", "最高 8–120 萬元"], "MINUS-1208-12": ["海外參展採主辦單位直接籌辦聯合展位／展務，非固定", "非現金補助"], "MINUS-1208-13": ["未公開/待確認。", "未公告"], "MINUS-1208-14": ["未公開/待確認。", "未公告"], "MINUS-1208-15": ["非現金補助計畫；參展錄取者須繳新臺幣1萬元報名費", "非現金補助"], "MINUS-1208-16": ["海外亞洲展最高6萬元；亞洲以外最高9萬元；智慧城", "最高 6–10 萬元"], "MINUS-1208-17": ["每一受核定補助計畫團隊最高新臺幣5萬元；依核定計", "最高 5 萬元"], "MINUS-1208-18": ["最高補助報名費50%；每案上限新臺幣5萬元，每年", "最高 5 萬元"], "MINUS-1208-21": ["個別參展最高新臺幣17萬元；工商團體組團最高20", "最高 17–200 萬元"], "MINUS-1208-22": ["國外展覽：亞洲最高新臺幣7萬元；亞洲以外最高10", "最高 2–10 萬元"], "MINUS-1208-23": ["本公告頁及申請公告所列資訊未公開具體金額／比例；", "未公告"], "MINUS-1208-24": ["補助額度及比例依公告附件申請須知；本次官方公告本", "未公告"], "MINUS-1208-26": ["屏東縣政府原則暫定補助參展廠商攤位費50%；一般", "攤位費 50%"], "MINUS-1208-27": ["未公開/待確認（官方可取得頁面未能確認縣府補助比", "未公告"], "MINUS-1208-28": ["符合資格團隊之展位費全額補助；其他金額未公開/待", "展位費全額"], "MINUS-1208-31": ["公告載明國內展覽（售）最高新臺幣4萬元、國際競賽", "未公告"], "MINUS-1208-33": ["海外展覽每一展覽每一攤位（至少9平方公尺）最高新", "最高 4 萬元"], "MINUS-1208-34": ["每案補助上限新臺幣3,000萬元為原則；實際核定", "最高 3,000 萬元"]};
+function shortAmount(p){
+  const s = SHORT[p.id], a = String(p.amount || "");
+  if(s && a.slice(0,24) === s[0]) return s[1];
+  const m = a.match(/最高[^；。\d]{0,8}([\d,]+)\s*萬元/);
+  if(m) return "最高 " + m[1] + " 萬元";
+  if(/^不適用|非現金/.test(a)) return "非現金補助";
+  if(!a || /未知|未公開|待確認/.test(a)) return "未公告";
+  return a.length <= 14 ? a : "詳見內容";
+}
+function shortDeadline(p){
+  if(p.deadline_iso) return p.deadline_iso;
+  const d = String(p.deadline || "").match(/\d{4}-\d{2}-\d{2}/g);
+  if(d) return d[d.length-1];
+  if(/用罄/.test(p.deadline)) return "用完為止";
+  return /依/.test(p.deadline) ? "依公告" : "未公告";
 }
 let CUR = [];
 function openModal(p){
