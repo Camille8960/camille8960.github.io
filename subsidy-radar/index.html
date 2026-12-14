@@ -191,7 +191,7 @@ $("modal").addEventListener("click", e => { if(e.target.id === "modal" || e.targ
 document.addEventListener("keydown", e => { if(e.key === "Escape") $("modal").classList.remove("on"); });
 ["q","level","region","type","industry","state","showClosed"].forEach(id => $(id).addEventListener("input", render));
 
-const SUB_URL = "";
+const SUB_URL = "https://script.google.com/macros/s/AKfycbx0O9GShJiGGHbpPHIjWYylAet9iSKXNXjv3R_j3CkA-fr1wwDEi8ioxpChmVqXT8g_fw/exec";
 function chips(id, name, vals){ $(id).innerHTML = vals.map(v => `<label><input type="checkbox" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join(""); }
 chips("c_region","region",[...new Set(PROGRAMS.map(p=>p.region).filter(r=>r&&r!=="全國"&&r!=="22縣市"))].sort());
 chips("c_industry","industry",[...new Set(PROGRAMS.flatMap(p=>p.industries||[]))].sort());
