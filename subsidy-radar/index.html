@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:#f6f5f3;color:var(--ink);line-height:1.6}
 .hero{background:linear-gradient(160deg,#fff1e2,#ffe3c2 60%,#fff6d8);padding:26px 16px 22px}
-.in,.wrap{max-width:1040px;margin:0 auto}.wrap{padding:14px 16px 60px}
+.in,.wrap{max-width:1200px;margin:0 auto}.wrap{padding:14px 16px 60px}
 .brand{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em}
 h1{font-size:28px;margin:4px 0 2px;line-height:1.3}.sub{margin:0 0 16px;color:#57534e;font-size:15px}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}
@@ -17,8 +17,19 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-ra
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .stat{border:2px solid transparent;background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit;font-size:13px;color:var(--mute)}
 .stat b{display:block;font-size:24px;line-height:1.2;color:var(--c)}.stat.on{border-color:var(--c)}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
-@media(min-width:720px){.filters{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.main{min-width:0}.main .sec:first-child{margin-top:4px}
+#side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+html.embed #side{position:relative;top:0;will-change:transform;transition:transform .08s linear}
+.side-h{display:flex;justify-content:space-between;align-items:center;font-size:17px}
+#clearAll{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0}
+.fg{display:block;margin-top:12px}.fl{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.pill small{color:var(--mute);margin-left:4px}.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}.pill.on small{color:#fff}
+.selfg{display:none}
+@media(max-width:859px){.layout{display:block}#side,html.embed #side{position:static;max-height:none;transform:none!important;margin-bottom:12px}
+.chipfg{display:none}.selfg{display:block}.filters{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}}
 .toggle{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}.toggle input{width:auto}
 .count{color:var(--mute);font-size:13px;margin:6px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -58,14 +69,22 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
   <div class="stats" id="stats"></div>
 </div></header>
 <div class="wrap">
+<div class="layout" id="layout">
+<aside id="side">
+  <div class="side-h"><b>篩選條件</b><button type="button" id="clearAll">清除全部</button></div>
+  <div class="fg chipfg"><div class="fl">狀態</div><div class="pills" data-for="state"></div></div>
+  <div class="fg chipfg"><div class="fl">主辦層級</div><div class="pills" data-for="level"></div></div>
+  <div class="fg chipfg"><div class="fl">產業</div><div class="pills" data-for="industry"></div></div>
   <div class="filters">
-    <select id="level"><option value="">全部層級</option></select>
-    <select id="region"><option value="">全部地區</option></select>
-    <select id="type"><option value="">全部類型</option></select>
-    <select id="industry"><option value="">全部產業</option></select>
-    <select id="state"><option value="">全部狀態</option><option value="open">受理中</option><option value="soon">即將截止（30 天內）</option><option value="closed">已截止</option><option value="ongoing">依公告／常態</option><option value="unknown">待查核</option></select>
+    <label class="fg selfg"><span class="fl">狀態</span><select id="state"><option value="">全部狀態</option><option value="open">受理中</option><option value="soon">即將截止（30 天內）</option><option value="closed">已截止</option><option value="ongoing">依公告／常態</option><option value="unknown">待查核</option></select></label>
+    <label class="fg selfg"><span class="fl">主辦層級</span><select id="level"><option value="">全部層級</option></select></label>
+    <label class="fg selfg"><span class="fl">產業</span><select id="industry"><option value="">全部產業</option></select></label>
+    <label class="fg"><span class="fl">適用地區</span><select id="region"><option value="">全部地區</option></select></label>
+    <label class="fg"><span class="fl">類型</span><select id="type"><option value="">全部類型</option></select></label>
   </div>
   <label class="toggle"><input type="checkbox" id="showClosed"> 顯示已截止的方案</label>
+</aside>
+<div class="main">
   <div class="count" id="count"></div>
   <div id="list"></div>
   <div id="modal"><div id="sheet"></div></div>
@@ -84,6 +103,8 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
     </form>
   </div>
   <p class="subnote">資料僅供參考，申請資格、金額與期限以官方公告為準。</p><footer id="foot"></footer>
+</div>
+</div>
 </div>
 
 <script>
@@ -113,6 +134,19 @@ function fill(id, getter){
 }
 fill("level", p => [p.level_group]); fill("region", p => [p.region]);
 fill("type", p => [p.type]); fill("industry", p => p.industries || []);
+
+function pills(){
+  const count = {state: p => [stateOf(p)], level: p => [p.level_group], industry: p => p.industries || []};
+  document.querySelectorAll(".pills").forEach(box => { const id = box.dataset.for, sel = $(id);
+    box.innerHTML = [...sel.options].filter(o => o.value).map(o => { const n = PROGRAMS.filter(p => count[id](p).includes(o.value)).length;
+      return n ? `<button type="button" class="pill ${sel.value===o.value?"on":""}" data-v="${esc(o.value)}">${esc(o.textContent.replace("（30 天內）",""))}<small>${n}</small></button>` : ""; }).join("");
+  });
+}
+$("side").addEventListener("click", e => {
+  const b = e.target.closest(".pill");
+  if(b){ const sel = $(b.parentNode.dataset.for); sel.value = sel.value === b.dataset.v ? "" : b.dataset.v; render(); }
+  if(e.target.id === "clearAll"){ ["q","level","region","type","industry","state"].forEach(id => $(id).value = ""); $("showClosed").checked = false; render(); }
+});
 
 function render(){
   const q = $("q").value.trim().toLowerCase();
@@ -148,6 +182,7 @@ function render(){
     const g = shown.filter(p => stateOf(p) === k); if(!g.length) return "";
     return `<section class="sec"><h2 class="sh ${k}">${title}<span>${g.length}</span><small>${desc}</small></h2><div class="grid">${g.map(p => tile(p, idx.get(p))).join("")}</div></section>`;
   }).join("") || '<div class="card" style="min-height:0">沒有符合的結果，試試放寬篩選條件。</div>';
+  pills();
   const num = k => PROGRAMS.filter(p => stateOf(p) === k).length;
   $("stats").innerHTML = [["soon","即將截止","#b42318"],["open","受理中","#067647"],["ongoing","常態受理","#075985"]].map(([k,l,c]) => `<button class="stat ${$("state").value===k?"on":""}" data-k="${k}" style="--c:${c}"><b>${num(k)}</b>${l}</button>`).join("");
 }
@@ -243,15 +278,24 @@ render();
 // 嵌在官網時：回報自身高度給外層（整頁只留一條捲軸），詳情視窗依外層可視範圍定位
 if(window.parent !== window){ (function(){
   var HOST = "https://sunriseexpo.com", m = document.getElementById("modal"), sh = document.getElementById("sheet"), last = 0, linked = false;
+  var side = document.getElementById("side"), box = document.getElementById("layout"), view = null;
+  document.documentElement.classList.add("embed");
+  function pin(){ if(!view) return;
+    side.style.maxHeight = Math.max(300, (view.screen || view.height) - 24) + "px";
+    var start = box.getBoundingClientRect().top + scrollY;
+    var y = Math.max(0, Math.min(view.top + 12 - start, box.offsetHeight - side.offsetHeight));
+    side.style.transform = "translateY(" + Math.round(y) + "px)";
+  }
   function send(){ var h = Math.ceil(document.body.getBoundingClientRect().height); if(h !== last){ last = h; parent.postMessage({radarHeight: h}, HOST); } }
   addEventListener("message", function(e){
     var v = e.origin === HOST && e.data && e.data.radarView; if(!v) return;
     document.documentElement.style.overflow = "hidden";
     m.style.position = "absolute"; m.style.top = v.top + "px"; m.style.bottom = "auto"; m.style.height = v.height + "px";
     sh.style.maxHeight = Math.round(v.height * 0.92) + "px";
+    view = v; pin();
     if(!linked){ linked = true; last = 0; send(); }
   });
-  new ResizeObserver(send).observe(document.body);
+  new ResizeObserver(function(){ send(); pin(); }).observe(document.body);
 })(); }
 </script>
 </body>
