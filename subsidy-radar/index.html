@@ -37,19 +37,21 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 .chipfg{display:none}.selfg{display:block}.filters{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}}
 .toggle{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}.toggle input{width:auto}
 .count{color:var(--mute);font-size:13px;margin:6px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 .sec{margin:22px 0 8px}
 .sh{display:flex;align-items:baseline;gap:8px;font-size:18px;margin:0 0 10px;padding-left:10px;border-left:5px solid #d0d5dd}
 .sh span{font-size:13px;background:#eeece9;color:#57534e;border-radius:99px;padding:1px 9px}.sh small{font-size:12px;color:var(--mute);font-weight:400}
 .sh.soon{border-color:#f79009}.sh.open{border-color:#12b76a}.sh.ongoing{border-color:#0ea5e9}.sh.unknown{border-color:#fdb022}
-.card{min-width:0;background:#fff;border:1px solid var(--line);border-top:5px solid var(--c,#d0d5dd);border-radius:14px;padding:12px;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
-.card:hover{box-shadow:0 4px 14px rgba(28,25,23,.1);transform:translateY(-2px)}
-.card[data-st=open]{--c:#12b76a;background:#f3fbf6}.card[data-st=soon]{--c:#f79009;background:#fffaf0}.card[data-st=ongoing]{--c:#0ea5e9}.card[data-st=unknown]{--c:#fdb022}.card[data-st=closed]{opacity:.7}
-.card h3{margin:0 0 6px;font-size:15px;line-height:1.4;color:#1c1917;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.amt{margin-top:auto;padding:8px 0;font-size:19px;font-weight:700;color:var(--accent);line-height:1.3}
-.due{border-top:1px solid var(--line);padding-top:8px;font-size:14px;font-weight:700;color:#0369a1}
-.card[data-st=open] .due{color:#067647}.card[data-st=soon] .due{color:#d92d20}.card[data-st=unknown] .due{color:#93610a}
+.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 4px 14px rgba(28,25,23,.1);transform:translateY(-2px)}.card[data-st=closed]{opacity:.65}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tag.lv{background:#f1f0ee;color:#1c1917}
+.card h3{margin:0 0 8px;font-size:17px;line-height:1.45;color:#1c1917;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute)}.meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desc{margin:10px 0 14px;font-size:14px;line-height:1.7;color:#57534e;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.desc b{color:var(--accent)}
+.foot{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.due{font-size:14px;color:var(--mute)}.due b{color:#1c1917;font-size:15px}.card[data-st=soon] .due b{color:#d92d20}
+.src{background:var(--accent);color:#fff;text-decoration:none;font-size:14px;font-weight:700;border-radius:10px;padding:9px 14px;white-space:nowrap}
 .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#f5f5f4;color:#57534e;white-space:nowrap}
 .tag.open{background:#dcfae6;color:#067647}.tag.soon{background:#fee4e2;color:#b42318}.tag.ongoing{background:#e0f2fe;color:#075985}.tag.unknown{background:#fef0c7;color:#93370d}
 #modal{display:none;position:fixed;inset:0;background:rgba(28,25,23,.5);z-index:9;align-items:flex-end;justify-content:center}#modal.on{display:flex}
@@ -192,11 +194,19 @@ function render(){
   const shown = showClosed ? rows : rows.filter(p => stateOf(p) !== "closed");
   $("count").textContent = `顯示 ${shown.length} 筆` + (!showClosed && hidden ? `（另有 ${hidden} 筆已截止，勾選上方即可查看）` : "");
   CUR = shown;
-  const tile = (p, i) => `<div class="card" data-st="${stateOf(p)}" data-i="${i}">
+  const known = v => v && !/^(未知|未公開|待確認|不適用|未公告)/.test(v) ? String(v).replace(/[。；\s]+$/,"") : "";
+  const tile = (p, i) => {
+    const st = stateOf(p), who = known(p.applicant), amt = shortAmount(p);
+    const desc = [known(who ? p.eligibility : p.scope), known(p.amount)].filter(Boolean).join("。") || known(p.expenses) || "詳細條件請看官方公告";
+    const url = /^https?:\/\//.test(p.official_url||"") ? p.official_url : "";
+    return `<div class="card" data-st="${st}" data-i="${i}">
+      <div class="tags"><span class="tag ${st}">${STATE_LABEL[st]}</span><span class="tag lv">${esc(p.level_group==="中央" ? "中央" : p.region)}</span>${p.review && p.review!=="已查核" && st!=="unknown" ? '<span class="tag unknown">待查核</span>' : ""}</div>
       <h3>${esc(p.name)}</h3>
-      <div class="amt">${esc(shortAmount(p))}</div>
-      <div class="due">期限　${esc(shortDeadline(p))}</div>
+      <div class="meta"><span>🏛 ${esc(p.agency)}</span><span>👥 ${esc(who || known(p.eligibility) || "詳見公告")}</span></div>
+      <p class="desc">${/\d|非現金|全額/.test(amt) ? `<b>${esc(amt)}</b>｜` : ""}${esc(desc)}。</p>
+      <div class="foot"><div class="due">截止　<b>${esc(shortDeadline(p))}</b></div>${url ? `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">原始連結 ↗</a>` : ""}</div>
     </div>`;
+  };
   const SECTIONS = [["soon","即將截止","30 天內截止"],["open","受理中","目前可申請"],["ongoing","常態／依公告","全年或依梯次公告"],["unknown","待查核","資料還在確認中"],["closed","已截止","保留作為參考"]];
   const idx = new Map(shown.map((p,i)=>[p,i]));
   $("list").innerHTML = SECTIONS.map(([k,title,desc]) => {
@@ -242,7 +252,7 @@ function openModal(p){
   $("modal").classList.add("on");
 }
 $("stats").addEventListener("click", e => { const b = e.target.closest(".stat"); if(!b) return; $("state").value = $("state").value === b.dataset.k ? "" : b.dataset.k; render(); });
-$("list").addEventListener("click", e => { const c = e.target.closest(".card"); if(c && c.dataset.i !== undefined) openModal(CUR[+c.dataset.i]); });
+$("list").addEventListener("click", e => { if(e.target.closest("a")) return; const c = e.target.closest(".card"); if(c && c.dataset.i !== undefined) openModal(CUR[+c.dataset.i]); });
 $("modal").addEventListener("click", e => { if(e.target.id === "modal" || e.target.id === "closeBtn") $("modal").classList.remove("on"); });
 document.addEventListener("keydown", e => { if(e.key === "Escape") $("modal").classList.remove("on"); });
 ["q","level","region","type","industry","state","showClosed"].forEach(id => $(id).addEventListener("input", render));
