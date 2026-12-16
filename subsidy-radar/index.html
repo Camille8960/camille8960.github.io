@@ -234,5 +234,20 @@ if(SUB_URL) fetch(SUB_URL).then(r => r.json()).then(d => {
 }).catch(() => {});
 render();
 </script>
+<script>
+// 嵌在官網時：回報自身高度給外層（整頁只留一條捲軸），詳情視窗依外層可視範圍定位
+if(window.parent !== window){ (function(){
+  var HOST = "https://sunriseexpo.com", m = document.getElementById("modal"), sh = document.getElementById("sheet"), last = 0, linked = false;
+  function send(){ var h = Math.ceil(document.body.getBoundingClientRect().height); if(h !== last){ last = h; parent.postMessage({radarHeight: h}, HOST); } }
+  addEventListener("message", function(e){
+    var v = e.origin === HOST && e.data && e.data.radarView; if(!v) return;
+    document.documentElement.style.overflow = "hidden";
+    m.style.position = "absolute"; m.style.top = v.top + "px"; m.style.bottom = "auto"; m.style.height = v.height + "px";
+    sh.style.maxHeight = Math.round(v.height * 0.92) + "px";
+    if(!linked){ linked = true; last = 0; send(); }
+  });
+  new ResizeObserver(send).observe(document.body);
+})(); }
+</script>
 </body>
 </html>
