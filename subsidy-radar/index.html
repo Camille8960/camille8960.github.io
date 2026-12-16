@@ -5,18 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>海外拓銷補助雷達｜昇揚展覽（測試版）</title>
 <style>
-:root{--ink:#1c1917;--mute:#78716c;--line:#ece7e2;--accent:#e8590c;--warn:#b54708}
+:root{--ink:#1c1917;--mute:#78716c;--line:#ece7e2;--accent:#e71318;--warn:#b54708}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:#f6f5f3;color:var(--ink);line-height:1.6}
-.hero{background:linear-gradient(160deg,#fff1e2,#ffe3c2 60%,#fff6d8);padding:26px 16px 22px}
+.hero{background:#0b0b0b;border-bottom:4px solid var(--accent);color:#fff;padding:26px 16px 22px}
 .in,.wrap{max-width:1200px;margin:0 auto}.wrap{padding:14px 16px 60px}
 .brand{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em}
-h1{font-size:28px;margin:4px 0 2px;line-height:1.3}.sub{margin:0 0 16px;color:#57534e;font-size:15px}
+h1{font-size:28px;margin:4px 0 2px;line-height:1.3}.sub{margin:0 0 16px;color:#d6d3d1;font-size:15px}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}
-#q{border:2px solid #ffb877;border-radius:99px;padding:14px 20px;font-size:16px;box-shadow:0 6px 18px rgba(232,89,12,.12)}
+#q{border:2px solid var(--accent);border-radius:99px;padding:14px 20px;font-size:16px;box-shadow:0 6px 18px rgba(231,19,24,.25)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .stat{border:2px solid transparent;background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit;font-size:13px;color:var(--mute)}
 .stat b{display:block;font-size:24px;line-height:1.2;color:var(--c)}.stat.on{border-color:var(--c)}
+.about{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:14px}
+.about p{margin:0}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;counter-reset:s;margin:12px 0 6px;padding:0}
+.how li{counter-increment:s;background:#f6f5f3;border-radius:10px;padding:10px 12px;color:#57534e}.how b{display:block;color:var(--ink)}.how b::before{content:counter(s) ". ";color:var(--accent)}
+.about summary{cursor:pointer;font-weight:700;padding:4px 0}.faq{display:block;margin:4px 0}.faq dt{color:var(--ink);font-weight:700;margin-top:8px}
+@media(max-width:859px){.how{grid-template-columns:1fr}}
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
 .main{min-width:0}.main .sec:first-child{margin-top:4px}
 #side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
@@ -41,7 +46,7 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 .card{min-width:0;background:#fff;border:1px solid var(--line);border-top:5px solid var(--c,#d0d5dd);border-radius:14px;padding:12px;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
 .card:hover{box-shadow:0 4px 14px rgba(28,25,23,.1);transform:translateY(-2px)}
 .card[data-st=open]{--c:#12b76a;background:#f3fbf6}.card[data-st=soon]{--c:#f79009;background:#fffaf0}.card[data-st=ongoing]{--c:#0ea5e9}.card[data-st=unknown]{--c:#fdb022}.card[data-st=closed]{opacity:.7}
-.card h3{margin:0 0 6px;font-size:15px;line-height:1.4;color:#1f3a68;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card h3{margin:0 0 6px;font-size:15px;line-height:1.4;color:#1c1917;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .amt{margin-top:auto;padding:8px 0;font-size:19px;font-weight:700;color:var(--accent);line-height:1.3}
 .due{border-top:1px solid var(--line);padding-top:8px;font-size:14px;font-weight:700;color:#0369a1}
 .card[data-st=open] .due{color:#067647}.card[data-st=soon] .due{color:#d92d20}.card[data-st=unknown] .due{color:#93610a}
@@ -52,7 +57,7 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 @media(min-width:720px){#modal{align-items:center}#sheet{border-radius:20px}}
 #sheet h2{font-size:18px;margin:8px 0 2px;line-height:1.4}#closeBtn{float:right;border:0;background:#f5f5f4;border-radius:99px;width:32px;height:32px;font-size:18px;cursor:pointer}
 .agency{font-size:12px;color:var(--mute)}dl{display:grid;grid-template-columns:76px 1fr;gap:6px 10px;margin:0;font-size:14px}dt{color:var(--mute)}dd{margin:0}.na{color:#a8a29e}a{color:var(--accent)}
-.cta{margin-top:24px;background:#fff;border:1px solid #ffd8b0;border-radius:18px;padding:18px}.cta h2{margin:0 0 6px;font-size:19px}.cta form{display:grid;gap:8px;margin-top:10px}
+.cta{margin-top:24px;background:#fff;border:1px solid #f6c9ca;border-radius:18px;padding:18px}.cta h2{margin:0 0 6px;font-size:19px}.cta form{display:grid;gap:8px;margin-top:10px}
 .subnote,.lbl{color:var(--mute);font-size:13px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{cursor:pointer}.chips input{display:none}
 .chips span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:99px;font-size:13px}.chips input:checked+span{background:var(--accent);color:#fff}
 .consent{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:flex-start}.consent input{width:auto;margin-top:4px}
@@ -69,6 +74,22 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
   <div class="stats" id="stats"></div>
 </div></header>
 <div class="wrap">
+<section class="about">
+  <p><b>關於本站：</b>昇揚展覽整理台灣企業參展、展團與海外拓銷相關的補助，資料取自中央部會、縣市政府與相關機構的公開公告，每月更新。每筆附官方來源連結，申請資格、金額與期限以主管機關公告為準。</p>
+  <ol class="how">
+    <li><b>找補助</b>用搜尋或篩選條件，找地區與產業相符的方案</li>
+    <li><b>看內容</b>點方案看適用對象、金額、期限與官方公告</li>
+    <li><b>留 Email</b>在頁面下方訂閱想追蹤的地區與產業</li>
+  </ol>
+  <details><summary>常見問題</summary>
+    <dl class="faq">
+      <dt>查詢要收費嗎？</dt><dd>不用，免費查詢。</dd>
+      <dt>只收哪些補助？</dt><dd>與參展、展團、海外市場拓展有關的方案。</dd>
+      <dt>「待查核」是什麼？</dt><dd>資料還在確認中，申請前請先看官方公告。</dd>
+      <dt>想找適合的海外展覽？</dt><dd><a href="https://sunriseexpo.com/contact/" target="_top">與昇揚展覽聯絡</a></dd>
+    </dl>
+  </details>
+</section>
 <div class="layout" id="layout">
 <aside id="side">
   <div class="side-h"><b>篩選條件</b><button type="button" id="clearAll">清除全部</button></div>
