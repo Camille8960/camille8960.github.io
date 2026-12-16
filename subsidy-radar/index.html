@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>海外拓銷補助雷達｜昇揚展覽（測試版）</title>
 <style>
-:root{--ink:#1c1917;--mute:#78716c;--line:#ece7e2;--accent:#35617f;--warn:#b54708}
+:root{--ink:#1c1917;--mute:#78716c;--line:#ece7e2;--accent:#e8590c;--warn:#b54708}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:#f6f5f3;color:var(--ink);line-height:1.6}
-.hero{background:#eaf2f7;border-bottom:1px solid #d5e3ec;color:#22394d;padding:26px 16px 22px}
+.hero{background:linear-gradient(160deg,#fff1e2,#ffe9cc 60%,#fff8dc);border-bottom:1px solid #ffd8a8;color:#1c1917;padding:26px 16px 22px}
 .in,.wrap{max-width:1200px;margin:0 auto}.wrap{padding:14px 16px 60px}
 .brand{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em}
-h1{font-size:28px;margin:4px 0 2px;line-height:1.3}.sub{margin:0 0 16px;color:#587083;font-size:15px}
+h1{font-size:28px;margin:4px 0 2px;line-height:1.3}.sub{margin:0 0 16px;color:#6f6259;font-size:15px}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}
-#q{border:2px solid #a9c5d8;border-radius:99px;padding:14px 20px;font-size:16px;box-shadow:0 6px 18px rgba(53,97,127,.10)}
+#q{border:2px solid #ffb877;border-radius:99px;padding:14px 20px;font-size:16px;box-shadow:0 6px 18px rgba(232,89,12,.12)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .stat{border:2px solid transparent;background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit;font-size:13px;color:var(--mute)}
 .stat b{display:block;font-size:24px;line-height:1.2;color:var(--c)}.stat.on{border-color:var(--c)}
-.about{background:#fff;border:1px solid var(--line);border-left:5px solid #a9c5d8;border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:14px}
+.about{background:#fff;border:1px solid var(--line);border-left:5px solid #ffb877;border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:14px}
 .about p{margin:0}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;counter-reset:s;margin:12px 0 6px;padding:0}
 .how li{counter-increment:s;background:#f6f5f3;border-radius:10px;padding:10px 12px;color:#57534e}.how b{display:block;color:var(--ink)}.how b::before{content:counter(s) ". ";color:var(--accent)}
 .about summary{cursor:pointer;font-weight:700;padding:4px 0}.faq{display:block;margin:4px 0}.faq dt{color:var(--ink);font-weight:700;margin-top:8px}
@@ -25,8 +25,8 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-ra
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
 .main{min-width:0}.main .sec:first-child{margin-top:4px}
 #side{background:#fff;border:1px solid var(--line);border-radius:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden}
-.side-body{padding:16px;overflow:auto;min-height:0;flex:1 1 auto}.side-sub{flex:none;border-top:1px solid var(--line);background:#eef4f8;padding:12px 16px;text-align:center}.side-sub small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
-#toSub{width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;padding:11px;cursor:pointer}.cta .line{display:block;text-align:center;text-decoration:none;background:#fff;border:1px solid #a9c5d8;color:var(--accent);font-weight:700;border-radius:99px;padding:12px;margin-top:10px}
+.side-body{padding:16px;overflow:auto;min-height:0;flex:1 1 auto}.side-sub{flex:none;border-top:1px solid var(--line);background:#fff8ec;padding:12px 16px;text-align:center}.side-sub small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+#toSub{width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;padding:11px;cursor:pointer}.cta .line{display:block;text-align:center;text-decoration:none;background:#fff;border:1px solid #ffb877;color:var(--accent);font-weight:700;border-radius:99px;padding:12px;margin-top:10px}
 html.embed #side{position:relative;top:0;will-change:transform;transition:transform .08s linear}
 .side-h{display:flex;justify-content:space-between;align-items:center;font-size:17px}
 #clearAll{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0}
@@ -47,7 +47,7 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 .sh.soon{border-color:#e0524c}.sh.open{border-color:#2fa672}.sh.ongoing{border-color:#4a90d9}.sh.unknown{border-color:#e6a93c}
 .card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
 .card:hover{box-shadow:0 4px 14px rgba(28,25,23,.1);transform:translateY(-2px)}.card[data-st=closed]{opacity:.65}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tag.lv{background:var(--lb,#ece8fa);color:var(--lc,#5443a3)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tag.lv{background:var(--lb,#e6f3fd);color:var(--lc,#1d6fa5)}.meta i{font-style:normal;filter:grayscale(1);opacity:.75}
 .card h3{margin:0 0 8px;font-size:17px;line-height:1.45;color:#1c1917;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute)}.meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .desc{margin:10px 0 14px;font-size:14px;line-height:1.7;color:#57534e;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.desc b{color:var(--accent)}
@@ -61,7 +61,7 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 @media(min-width:720px){#modal{align-items:center}#sheet{border-radius:20px}}
 #sheet h2{font-size:18px;margin:8px 0 2px;line-height:1.4}#closeBtn{float:right;border:0;background:#f5f5f4;border-radius:99px;width:32px;height:32px;font-size:18px;cursor:pointer}
 .agency{font-size:12px;color:var(--mute)}dl{display:grid;grid-template-columns:76px 1fr;gap:6px 10px;margin:0;font-size:14px}dt{color:var(--mute)}dd{margin:0}.na{color:#a8a29e}a{color:var(--accent)}
-.cta{margin-top:24px;background:#fff;border:1px solid #d5e3ec;border-radius:18px;padding:18px}.cta h2{margin:0 0 6px;font-size:19px}.cta form{display:grid;gap:8px;margin-top:10px}
+.cta{margin-top:24px;background:#fff;border:1px solid #ffd8b0;border-radius:18px;padding:18px}.cta h2{margin:0 0 6px;font-size:19px}.cta form{display:grid;gap:8px;margin-top:10px}
 .subnote,.lbl{color:var(--mute);font-size:13px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{cursor:pointer}.chips input{display:none}
 .chips span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:99px;font-size:13px}.chips input:checked+span{background:var(--accent);color:#fff}
 .consent{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:flex-start}.consent input{width:auto;margin-top:4px}
@@ -202,15 +202,14 @@ function render(){
   $("count").textContent = `顯示 ${shown.length} 筆` + (!showClosed && hidden ? `（另有 ${hidden} 筆已截止，勾選上方即可查看）` : "");
   CUR = shown;
   const known = v => v && !/^(未知|未公開|待確認|不適用|未公告)/.test(v) ? String(v).replace(/[。；\s]+$/,"") : "";
-  const LV = [["#d9f1f1","#0f6b70"],["#fbe4ef","#a33670"],["#f3e8dc","#85552a"],["#e8f0d6","#55701c"],["#e3e7fb","#3b4bab"],["#f5e3f7","#7d3a8c"]];
-  const lvColor = p => { if(p.level_group==="中央") return ""; const c = LV[[...String(p.region)].reduce((n,ch) => n + ch.charCodeAt(0), 0) % LV.length]; return `--lb:${c[0]};--lc:${c[1]}`; };
+  const lvColor = p => p.level_group==="中央" ? "" : "--lb:#e0f5f1;--lc:#0f766e";
   const tile = (p, i) => {
     const st = stateOf(p), who = known(p.applicant), amt = shortAmount(p);
     const desc = [known(who ? p.eligibility : p.scope), known(p.amount)].filter(Boolean).join("。") || known(p.expenses) || "詳細條件請看官方公告";
     return `<div class="card" data-st="${st}" data-i="${i}">
       <div class="tags"><span class="tag ${st}">${STATE_LABEL[st]}</span><span class="tag lv" style="${lvColor(p)}">${esc(p.level_group==="中央" ? "中央" : p.region)}</span>${p.review && p.review!=="已查核" && st!=="unknown" ? '<span class="tag unknown">待查核</span>' : ""}</div>
       <h3>${esc(p.name)}</h3>
-      <div class="meta"><span>🏛 ${esc(p.agency)}</span><span>👥 ${esc(who || known(p.eligibility) || "詳見公告")}</span></div>
+      <div class="meta"><span><i>🏛</i> ${esc(p.agency)}</span><span><i>👥</i> ${esc(who || known(p.eligibility) || "詳見公告")}</span></div>
       <p class="desc">${/\d|非現金|全額/.test(amt) ? `<b>${esc(amt)}</b>｜` : ""}${esc(desc)}。</p>
       <div class="foot"><div class="due">截止　<b>${esc(shortDeadline(p))}</b></div><span class="more">看詳細 →</span></div>
     </div>`;
