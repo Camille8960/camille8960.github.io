@@ -26,7 +26,8 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-ra
 .main{min-width:0}.main .sec:first-child{margin-top:4px}
 #side{background:#fff;border:1px solid var(--line);border-radius:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden}
 .side-body{padding:16px;overflow:auto;min-height:0;flex:1 1 auto}.side-sub{flex:none;border-top:1px solid var(--line);background:#fff8ec;padding:12px 16px;text-align:center}.side-sub small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
-#toSub{width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;padding:11px;cursor:pointer}.cta .line{display:block;text-align:center;text-decoration:none;background:#fff;border:1px solid #ffb877;color:var(--accent);font-weight:700;border-radius:99px;padding:12px;margin-top:10px}
+#toSub{width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;padding:11px;cursor:pointer}.cta .line{display:block;text-align:center;text-decoration:none;background:#06c755;border:0;color:#fff;font-weight:700;border-radius:99px;padding:13px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns #subbtn,.btns .line{width:100%;box-sizing:border-box;font-size:15px;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center}
 html.embed #side{position:relative;top:0;will-change:transform;transition:transform .08s linear}
 .side-h{display:flex;justify-content:space-between;align-items:center;font-size:17px}
 #clearAll{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0}
@@ -67,6 +68,7 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 .consent{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:flex-start}.consent input{width:auto;margin-top:4px}
 #subbtn{padding:13px;border:0;border-radius:99px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer}#submsg{font-size:14px}
 footer{margin-top:20px;color:var(--mute);font-size:12px}
+@media(max-width:480px){.line .wide{display:none}}
 </style>
 </head>
 <body>
@@ -126,10 +128,9 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
       <div class="lbl">產業（可複選，不選＝全部）</div><div class="chips" id="c_industry"></div>
       <input name="keywords" placeholder="其他關鍵字（選填，例：食品展、東京、AI）">
       <label class="consent"><input type="checkbox" name="consent" required> 我同意昇揚展覽使用我的 Email 寄送補助通知，之後可隨時退訂。</label>
-      <button type="submit" id="subbtn">送出</button>
+      <div class="btns"><button type="submit" id="subbtn">送出</button><a class="line" href="https://line.me/R/ti/p/@225imowp" target="_blank" rel="noopener"><span class="wide">也可以</span>用 LINE 告訴我們</a></div>
       <div id="submsg"></div>
     </form>
-    <a class="line" href="https://line.me/R/ti/p/@225imowp" target="_blank" rel="noopener">也可以用 LINE 告訴我們</a>
     <div class="subnote" style="margin-top:6px;text-align:center">加昇揚展覽 LINE 好友，傳訊息說想追蹤哪個地區或產業就可以了。</div>
   </div>
   <p class="subnote">資料僅供參考，申請資格、金額與期限以官方公告為準。</p><footer id="foot"></footer>
