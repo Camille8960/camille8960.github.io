@@ -24,7 +24,9 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-ra
 @media(max-width:859px){.how{grid-template-columns:1fr}}
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
 .main{min-width:0}.main .sec:first-child{margin-top:4px}
-#side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+#side{background:#fff;border:1px solid var(--line);border-radius:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden}
+.side-body{padding:16px;overflow:auto;min-height:0;flex:1 1 auto}.side-sub{flex:none;border-top:1px solid var(--line);background:#eef7fd;padding:12px 16px;text-align:center}.side-sub small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+#toSub{width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;padding:11px;cursor:pointer}.cta .line{display:block;text-align:center;text-decoration:none;background:#06c755;color:#fff;font-weight:700;border-radius:99px;padding:12px;margin-top:10px}
 html.embed #side{position:relative;top:0;will-change:transform;transition:transform .08s linear}
 .side-h{display:flex;justify-content:space-between;align-items:center;font-size:17px}
 #clearAll{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0}
@@ -81,7 +83,7 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
   <ol class="how">
     <li><b>找補助</b>用搜尋或篩選條件，找地區與產業相符的方案</li>
     <li><b>看內容</b>點方案看適用對象、金額、期限與官方公告</li>
-    <li><b>留 Email</b>在頁面下方訂閱想追蹤的地區與產業</li>
+    <li><b>要收通知（選填）</b>需要通知的話，可留 Email 或 LINE@；不留也能查詢</li>
   </ol>
   <details><summary>常見問題</summary>
     <dl class="faq">
@@ -94,6 +96,7 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
 </section>
 <div class="layout" id="layout">
 <aside id="side">
+<div class="side-body">
   <div class="side-h"><b>篩選條件</b><button type="button" id="clearAll">清除全部</button></div>
   <div class="fg chipfg"><div class="fl">狀態</div><div class="pills" data-for="state"></div></div>
   <div class="fg chipfg"><div class="fl">主辦層級</div><div class="pills" data-for="level"></div></div>
@@ -106,6 +109,8 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
     <label class="fg"><span class="fl">類型</span><select id="type"><option value="">全部類型</option></select></label>
   </div>
   <label class="toggle"><input type="checkbox" id="showClosed"> 顯示已截止的方案</label>
+</div>
+<div class="side-sub"><button type="button" id="toSub">🔔 訂閱補助通知</button><small>選填，不訂閱也能查詢</small></div>
 </aside>
 <div class="main">
   <div class="count" id="count"></div>
@@ -124,6 +129,8 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
       <button type="submit" id="subbtn">訂閱</button>
       <div id="submsg"></div>
     </form>
+    <a class="line" href="https://line.me/R/ti/p/@225imowp" target="_blank" rel="noopener">用 LINE@ 登記</a>
+    <div class="subnote" style="margin-top:6px;text-align:center">加昇揚展覽 LINE@ 好友後，傳「訂閱補助通知」與想追蹤的地區、產業。</div>
   </div>
   <p class="subnote">資料僅供參考，申請資格、金額與期限以官方公告為準。</p><footer id="foot"></footer>
 </div>
@@ -251,6 +258,7 @@ function openModal(p){
         <dt>最後查核</dt><dd>${esc(p.last_checked)}（${esc(p.review)}）</dd></dl>`;
   $("modal").classList.add("on");
 }
+if(window.parent === window) $("toSub").addEventListener("click", () => $("sub").scrollIntoView({behavior:"smooth"}));
 $("stats").addEventListener("click", e => { const b = e.target.closest(".stat"); if(!b) return; $("state").value = $("state").value === b.dataset.k ? "" : b.dataset.k; render(); });
 $("list").addEventListener("click", e => { if(e.target.closest("a")) return; const c = e.target.closest(".card"); if(c && c.dataset.i !== undefined) openModal(CUR[+c.dataset.i]); });
 $("modal").addEventListener("click", e => { if(e.target.id === "modal" || e.target.id === "closeBtn") $("modal").classList.remove("on"); });
@@ -325,6 +333,9 @@ if(window.parent !== window){ (function(){
     sh.style.maxHeight = Math.round(v.height * 0.92) + "px";
     view = v; pin();
     if(!linked){ linked = true; last = 0; send(); }
+  });
+  document.getElementById("toSub").addEventListener("click", function(){
+    parent.postMessage({radarScroll: Math.round(document.getElementById("sub").getBoundingClientRect().top + scrollY)}, HOST);
   });
   new ResizeObserver(function(){ send(); pin(); }).observe(document.body);
 })(); }
