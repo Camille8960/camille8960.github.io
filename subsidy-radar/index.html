@@ -134,7 +134,7 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
       <div class="btns"><button type="submit" id="subbtn">送出</button><a class="line" href="https://line.me/R/ti/p/@225imowp" target="_blank" rel="noopener"><span class="wide">也可以</span>用 LINE 告訴我們</a></div>
       <div id="submsg"></div>
     </form>
-    <div class="subnote" style="margin-top:6px;text-align:center">加昇揚展覽 LINE 好友，傳「訂閱補助」就可以了。</div>
+    <div class="subnote" style="margin-top:6px;text-align:center">手機按綠色按鈕，「訂閱補助」會先幫你填好，按傳送就可以了。用電腦的話，加好友後傳「訂閱補助」。</div>
     <div class="unsub"><button type="button" id="unsubbtn">取消訂閱</button>
       <form id="unsubform" hidden>
         <input name="email" type="email" required placeholder="訂閱時用的 Email"><button type="submit">確認取消</button>
@@ -282,6 +282,8 @@ $("modal").addEventListener("click", e => { if(e.target.id === "modal" || e.targ
 document.addEventListener("keydown", e => { if(e.key === "Escape") $("modal").classList.remove("on"); });
 ["q","level","region","type","industry","state","showClosed"].forEach(id => $(id).addEventListener("input", render));
 
+// 手機：打開 LINE 時先把「訂閱補助」填進輸入框（此連結電腦版不支援，保留加好友連結）
+if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) document.querySelector("a.line").href = "https://line.me/R/oaMessage/%40225imowp/?" + encodeURIComponent("訂閱補助");
 const SUB_URL = "https://script.google.com/macros/s/AKfycbx0O9GShJiGGHbpPHIjWYylAet9iSKXNXjv3R_j3CkA-fr1wwDEi8ioxpChmVqXT8g_fw/exec";
 function chips(id, name, vals){ $(id).innerHTML = vals.map(v => `<label><input type="checkbox" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join(""); }
 chips("c_region","region",[...new Set(PROGRAMS.map(p=>p.region).filter(r=>r&&r!=="全國"&&r!=="22縣市"))].sort());
