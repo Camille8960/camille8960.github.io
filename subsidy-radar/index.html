@@ -17,8 +17,8 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-ra
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .stat{border:2px solid transparent;background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit;font-size:13px;color:var(--mute)}
 .stat b{display:block;font-size:24px;line-height:1.2;color:var(--c)}.stat.on{border-color:var(--c)}
-details{margin-bottom:6px}summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+@media(min-width:720px){.filters{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .toggle{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}.toggle input{width:auto}
 .count{color:var(--mute);font-size:13px;margin:6px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -58,7 +58,6 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
   <div class="stats" id="stats"></div>
 </div></header>
 <div class="wrap">
-  <details><summary>⚙ 篩選地區、產業、類型</summary>
   <div class="filters">
     <select id="level"><option value="">全部層級</option></select>
     <select id="region"><option value="">全部地區</option></select>
@@ -67,7 +66,6 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
     <select id="state"><option value="">全部狀態</option><option value="open">受理中</option><option value="soon">即將截止（30 天內）</option><option value="closed">已截止</option><option value="ongoing">依公告／常態</option><option value="unknown">待查核</option></select>
   </div>
   <label class="toggle"><input type="checkbox" id="showClosed"> 顯示已截止的方案</label>
-  </details>
   <div class="count" id="count"></div>
   <div id="list"></div>
   <div id="modal"><div id="sheet"></div></div>
