@@ -123,7 +123,7 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
 
   <div class="cta" id="sub">
     <h2>有新補助，通知我</h2>
-    <div class="subnote">留下 Email 與想追蹤的條件。通知寄送功能準備中，開通後有符合的新補助或截止提醒會寄給你。免費。</div>
+    <div class="subnote">留下 Email 與想追蹤的條件，訂閱後馬上寄給你目前符合的補助，之後有新的會在每月 1 號、15 號通知。免費。</div>
     <form id="subform">
       <input name="email" type="email" required placeholder="Email（必填）">
       <div class="lbl">想追蹤的地區（可複選，不選＝全部）</div><div class="chips" id="c_region"></div>
@@ -293,7 +293,7 @@ $("subform").addEventListener("submit", async e => {
   try{
     if(!SUB_URL) throw new Error("no endpoint");
     await fetch(SUB_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body});
-    m.style.color = "#12805c"; m.textContent = "已收到，謝謝！通知功能開通後，有符合的補助會寄給你。"; f.reset();
+    m.style.color = "#12805c"; m.textContent = "已訂閱！符合的補助會寄到你的信箱，沒看到請找垃圾信匣。"; f.reset();
   }catch(err){ m.style.color = "#b54708"; m.textContent = "訂閱功能測試中，暫時無法送出。"; }
   b.disabled = false;
 });
