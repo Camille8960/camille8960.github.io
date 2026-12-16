@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>海外拓銷補助雷達｜昇揚展覽（測試版）</title>
 <style>
-:root{--ink:#1c1917;--mute:#78716c;--line:#ece7e2;--accent:#e71318;--warn:#b54708}
+:root{--ink:#1c1917;--mute:#78716c;--line:#ece7e2;--accent:#35617f;--warn:#b54708}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:#f6f5f3;color:var(--ink);line-height:1.6}
-.hero{background:linear-gradient(180deg,#eef7fd,#d9ecfa);border-bottom:1px solid #c5dff2;color:#14324a;padding:26px 16px 22px}
+.hero{background:#eaf2f7;border-bottom:1px solid #d5e3ec;color:#22394d;padding:26px 16px 22px}
 .in,.wrap{max-width:1200px;margin:0 auto}.wrap{padding:14px 16px 60px}
 .brand{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em}
-h1{font-size:28px;margin:4px 0 2px;line-height:1.3}.sub{margin:0 0 16px;color:#44627a;font-size:15px}
+h1{font-size:28px;margin:4px 0 2px;line-height:1.3}.sub{margin:0 0 16px;color:#587083;font-size:15px}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}
-#q{border:2px solid #8fc3ea;border-radius:99px;padding:14px 20px;font-size:16px;box-shadow:0 6px 18px rgba(56,132,196,.15)}
+#q{border:2px solid #a9c5d8;border-radius:99px;padding:14px 20px;font-size:16px;box-shadow:0 6px 18px rgba(53,97,127,.10)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .stat{border:2px solid transparent;background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit;font-size:13px;color:var(--mute)}
 .stat b{display:block;font-size:24px;line-height:1.2;color:var(--c)}.stat.on{border-color:var(--c)}
-.about{background:#fff;border:1px solid var(--line);border-left:5px solid #6fb1e4;border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:14px}
+.about{background:#fff;border:1px solid var(--line);border-left:5px solid #a9c5d8;border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:14px}
 .about p{margin:0}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;counter-reset:s;margin:12px 0 6px;padding:0}
 .how li{counter-increment:s;background:#f6f5f3;border-radius:10px;padding:10px 12px;color:#57534e}.how b{display:block;color:var(--ink)}.how b::before{content:counter(s) ". ";color:var(--accent)}
 .about summary{cursor:pointer;font-weight:700;padding:4px 0}.faq{display:block;margin:4px 0}.faq dt{color:var(--ink);font-weight:700;margin-top:8px}
@@ -25,8 +25,8 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-ra
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
 .main{min-width:0}.main .sec:first-child{margin-top:4px}
 #side{background:#fff;border:1px solid var(--line);border-radius:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden}
-.side-body{padding:16px;overflow:auto;min-height:0;flex:1 1 auto}.side-sub{flex:none;border-top:1px solid var(--line);background:#eef7fd;padding:12px 16px;text-align:center}.side-sub small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
-#toSub{width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;padding:11px;cursor:pointer}.cta .line{display:block;text-align:center;text-decoration:none;background:#06c755;color:#fff;font-weight:700;border-radius:99px;padding:12px;margin-top:10px}
+.side-body{padding:16px;overflow:auto;min-height:0;flex:1 1 auto}.side-sub{flex:none;border-top:1px solid var(--line);background:#eef4f8;padding:12px 16px;text-align:center}.side-sub small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+#toSub{width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;padding:11px;cursor:pointer}.cta .line{display:block;text-align:center;text-decoration:none;background:#fff;border:1px solid #a9c5d8;color:var(--accent);font-weight:700;border-radius:99px;padding:12px;margin-top:10px}
 html.embed #side{position:relative;top:0;will-change:transform;transition:transform .08s linear}
 .side-h{display:flex;justify-content:space-between;align-items:center;font-size:17px}
 #clearAll{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0}
@@ -44,7 +44,7 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 .sec{margin:22px 0 8px}
 .sh{display:flex;align-items:baseline;gap:8px;font-size:18px;margin:0 0 10px;padding-left:10px;border-left:5px solid #d0d5dd}
 .sh span{font-size:13px;background:#eeece9;color:#57534e;border-radius:99px;padding:1px 9px}.sh small{font-size:12px;color:var(--mute);font-weight:400}
-.sh.soon{border-color:#f79009}.sh.open{border-color:#12b76a}.sh.ongoing{border-color:#0ea5e9}.sh.unknown{border-color:#fdb022}
+.sh.soon,.sh.open,.sh.ongoing,.sh.unknown{border-color:#8fb0c6}
 .card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
 .card:hover{box-shadow:0 4px 14px rgba(28,25,23,.1);transform:translateY(-2px)}.card[data-st=closed]{opacity:.65}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tag.lv{background:#f1f0ee;color:#1c1917}
@@ -52,16 +52,16 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 .meta{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute)}.meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .desc{margin:10px 0 14px;font-size:14px;line-height:1.7;color:#57534e;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.desc b{color:var(--accent)}
 .foot{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.due{font-size:14px;color:var(--mute)}.due b{color:#1c1917;font-size:15px}.card[data-st=soon] .due b{color:#d92d20}
-.src{background:var(--accent);color:#fff;text-decoration:none;font-size:14px;font-weight:700;border-radius:10px;padding:9px 14px;white-space:nowrap}
+.due{font-size:14px;color:var(--mute)}.due b{color:#1c1917;font-size:15px}.card[data-st=soon] .due b{color:#96682a}
+.more{font-size:13px;color:var(--accent);white-space:nowrap}
 .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#f5f5f4;color:#57534e;white-space:nowrap}
-.tag.open{background:#dcfae6;color:#067647}.tag.soon{background:#fee4e2;color:#b42318}.tag.ongoing{background:#e0f2fe;color:#075985}.tag.unknown{background:#fef0c7;color:#93370d}
+.tag.open{background:#e3eef5;color:#2c526d}.tag.soon{background:#f7efe2;color:#86602a}.tag.ongoing,.tag.unknown{background:#f0f0ee;color:#66645f}
 #modal{display:none;position:fixed;inset:0;background:rgba(28,25,23,.5);z-index:9;align-items:flex-end;justify-content:center}#modal.on{display:flex}
 #sheet{background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px 28px}
 @media(min-width:720px){#modal{align-items:center}#sheet{border-radius:20px}}
 #sheet h2{font-size:18px;margin:8px 0 2px;line-height:1.4}#closeBtn{float:right;border:0;background:#f5f5f4;border-radius:99px;width:32px;height:32px;font-size:18px;cursor:pointer}
 .agency{font-size:12px;color:var(--mute)}dl{display:grid;grid-template-columns:76px 1fr;gap:6px 10px;margin:0;font-size:14px}dt{color:var(--mute)}dd{margin:0}.na{color:#a8a29e}a{color:var(--accent)}
-.cta{margin-top:24px;background:#fff;border:1px solid #f6c9ca;border-radius:18px;padding:18px}.cta h2{margin:0 0 6px;font-size:19px}.cta form{display:grid;gap:8px;margin-top:10px}
+.cta{margin-top:24px;background:#fff;border:1px solid #d5e3ec;border-radius:18px;padding:18px}.cta h2{margin:0 0 6px;font-size:19px}.cta form{display:grid;gap:8px;margin-top:10px}
 .subnote,.lbl{color:var(--mute);font-size:13px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{cursor:pointer}.chips input{display:none}
 .chips span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:99px;font-size:13px}.chips input:checked+span{background:var(--accent);color:#fff}
 .consent{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:flex-start}.consent input{width:auto;margin-top:4px}
@@ -83,7 +83,7 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
   <ol class="how">
     <li><b>找補助</b>用搜尋或篩選條件，找地區與產業相符的方案</li>
     <li><b>看內容</b>點方案看適用對象、金額、期限與官方公告</li>
-    <li><b>要收通知（選填）</b>需要通知的話，可留 Email 或 LINE@；不留也能查詢</li>
+    <li><b>收通知（選填）</b>想收到消息，可留 Email 或用 LINE；不留也能查詢</li>
   </ol>
   <details><summary>常見問題</summary>
     <dl class="faq">
@@ -110,7 +110,7 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
   </div>
   <label class="toggle"><input type="checkbox" id="showClosed"> 顯示已截止的方案</label>
 </div>
-<div class="side-sub"><button type="button" id="toSub">🔔 訂閱補助通知</button><small>選填，不訂閱也能查詢</small></div>
+<div class="side-sub"><button type="button" id="toSub">有新補助，通知我</button><small>選填，不登記也能查詢</small></div>
 </aside>
 <div class="main">
   <div class="count" id="count"></div>
@@ -118,7 +118,7 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
   <div id="modal"><div id="sheet"></div></div>
 
   <div class="cta" id="sub">
-    <h2>訂閱補助通知</h2>
+    <h2>有新補助，通知我</h2>
     <div class="subnote">留下 Email 與想追蹤的條件。通知寄送功能準備中，開通後有符合的新補助或截止提醒會寄給你。免費。</div>
     <form id="subform">
       <input name="email" type="email" required placeholder="Email（必填）">
@@ -126,11 +126,11 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
       <div class="lbl">產業（可複選，不選＝全部）</div><div class="chips" id="c_industry"></div>
       <input name="keywords" placeholder="其他關鍵字（選填，例：食品展、東京、AI）">
       <label class="consent"><input type="checkbox" name="consent" required> 我同意昇揚展覽使用我的 Email 寄送補助通知，之後可隨時退訂。</label>
-      <button type="submit" id="subbtn">訂閱</button>
+      <button type="submit" id="subbtn">送出</button>
       <div id="submsg"></div>
     </form>
-    <a class="line" href="https://line.me/R/ti/p/@225imowp" target="_blank" rel="noopener">用 LINE@ 登記</a>
-    <div class="subnote" style="margin-top:6px;text-align:center">加昇揚展覽 LINE@ 好友後，傳「訂閱補助通知」與想追蹤的地區、產業。</div>
+    <a class="line" href="https://line.me/R/ti/p/@225imowp" target="_blank" rel="noopener">也可以用 LINE 告訴我們</a>
+    <div class="subnote" style="margin-top:6px;text-align:center">加昇揚展覽 LINE 好友，傳訊息說想追蹤哪個地區或產業就可以了。</div>
   </div>
   <p class="subnote">資料僅供參考，申請資格、金額與期限以官方公告為準。</p><footer id="foot"></footer>
 </div>
@@ -205,13 +205,12 @@ function render(){
   const tile = (p, i) => {
     const st = stateOf(p), who = known(p.applicant), amt = shortAmount(p);
     const desc = [known(who ? p.eligibility : p.scope), known(p.amount)].filter(Boolean).join("。") || known(p.expenses) || "詳細條件請看官方公告";
-    const url = /^https?:\/\//.test(p.official_url||"") ? p.official_url : "";
     return `<div class="card" data-st="${st}" data-i="${i}">
       <div class="tags"><span class="tag ${st}">${STATE_LABEL[st]}</span><span class="tag lv">${esc(p.level_group==="中央" ? "中央" : p.region)}</span>${p.review && p.review!=="已查核" && st!=="unknown" ? '<span class="tag unknown">待查核</span>' : ""}</div>
       <h3>${esc(p.name)}</h3>
       <div class="meta"><span>🏛 ${esc(p.agency)}</span><span>👥 ${esc(who || known(p.eligibility) || "詳見公告")}</span></div>
       <p class="desc">${/\d|非現金|全額/.test(amt) ? `<b>${esc(amt)}</b>｜` : ""}${esc(desc)}。</p>
-      <div class="foot"><div class="due">截止　<b>${esc(shortDeadline(p))}</b></div>${url ? `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">原始連結 ↗</a>` : ""}</div>
+      <div class="foot"><div class="due">截止　<b>${esc(shortDeadline(p))}</b></div><span class="more">看詳細 →</span></div>
     </div>`;
   };
   const SECTIONS = [["soon","即將截止","30 天內截止"],["open","受理中","目前可申請"],["ongoing","常態／依公告","全年或依梯次公告"],["unknown","待查核","資料還在確認中"],["closed","已截止","保留作為參考"]];
@@ -222,7 +221,7 @@ function render(){
   }).join("") || '<div class="card" style="min-height:0">沒有符合的結果，試試放寬篩選條件。</div>';
   pills();
   const num = k => PROGRAMS.filter(p => stateOf(p) === k).length;
-  $("stats").innerHTML = [["soon","即將截止","#b42318"],["open","受理中","#067647"],["ongoing","常態受理","#075985"]].map(([k,l,c]) => `<button class="stat ${$("state").value===k?"on":""}" data-k="${k}" style="--c:${c}"><b>${num(k)}</b>${l}</button>`).join("");
+  $("stats").innerHTML = [["soon","即將截止","#96682a"],["open","受理中","#35617f"],["ongoing","常態受理","#35617f"]].map(([k,l,c]) => `<button class="stat ${$("state").value===k?"on":""}" data-k="${k}" style="--c:${c}"><b>${num(k)}</b>${l}</button>`).join("");
 }
 const SHORT = {"CENTRAL-TRADE-COMPANY-2027-01": ["新創／新南向農業全年上限40萬元；其他全年40–", "40–80 萬元／年"], "CENTRAL-TRADE-ASSOC-2027-H1": ["依展覽國家／地區、攤位及計畫審查；公告附件載明上", "依審查核定"], "CENTRAL-TRADE-ASSOC-RECURRING": ["依公告及審查核定；本期公告未在頁面摘要列出固定單", "依審查核定"], "CENTRAL-TRADE-FAQ": ["企業每攤位9平方公尺上限12萬元；每增1攤位增1", "12–16 萬元／展"], "CENTRAL-TRADE-OVERSEAS-MARKET": ["單一企業每案最高500萬元；多家聯合每案最高2,", "最高 500–2,000 萬元"], "HCCG-EXHIBIT-2026": ["最高12萬元；最高不超過補助項目總經費50%；每", "最高 12 萬元"], "CHCG-EXHIBIT-2026": ["每家每次5萬元；同一年度限1次；計畫總經費600", "5 萬元／次"], "NTPC-EXHIBIT-2027-H1": ["依梯次及個案審查核定；以申請辦法為準", "依審查核定"], "TAINAN-EXHIBIT-2026": ["待從申請須知確認；目前官方摘要確認為獎勵參展計畫", "未公告"], "SME-GCAMP-2026": ["提供國際課程、顧問、商務媒合及國際鏈結；金額不適", "非現金補助"], "SME-STARTUP-EXHIBITION-2026": ["依個別子計畫公告；本筆不推估金額", "依子計畫公告"], "FINDIT-EXHIBITION-2026-27": ["不適用", "非現金補助"], "TAICCA-SPRING-2027": ["未知", "未公告"], "TPE-BIO-2027": ["未知", "未公告"], "TYCG-TOKYO-FOOD-2027": ["未知", "未公告"], "MINUS-1208-02": ["未公開/待確認；公告稱參展經費分攤另案通知入選廠", "未公告"], "MINUS-1208-03": ["非公告現金補助；參展費、差旅費、展位或裝潢費是否", "非現金補助"], "MINUS-1208-04": ["補助不得超過申請計畫總經費50%；每家核定金額未", "經費 50% 以內"], "MINUS-1208-05": ["公司或商業：國外展每展每攤最高新臺幣3萬元、最多", "最高 6–60 萬元"], "MINUS-1208-07": ["每案不超過新臺幣60萬元；補助比例原則不超過計畫", "最高 60 萬元"], "MINUS-1208-11": ["國外展覽：個別廠商每案最高新臺幣8萬元；直接或間", "最高 8–120 萬元"], "MINUS-1208-12": ["海外參展採主辦單位直接籌辦聯合展位／展務，非固定", "非現金補助"], "MINUS-1208-13": ["未公開/待確認。", "未公告"], "MINUS-1208-14": ["未公開/待確認。", "未公告"], "MINUS-1208-15": ["非現金補助計畫；參展錄取者須繳新臺幣1萬元報名費", "非現金補助"], "MINUS-1208-16": ["海外亞洲展最高6萬元；亞洲以外最高9萬元；智慧城", "最高 6–10 萬元"], "MINUS-1208-17": ["每一受核定補助計畫團隊最高新臺幣5萬元；依核定計", "最高 5 萬元"], "MINUS-1208-18": ["最高補助報名費50%；每案上限新臺幣5萬元，每年", "最高 5 萬元"], "MINUS-1208-21": ["個別參展最高新臺幣17萬元；工商團體組團最高20", "最高 17–200 萬元"], "MINUS-1208-22": ["國外展覽：亞洲最高新臺幣7萬元；亞洲以外最高10", "最高 2–10 萬元"], "MINUS-1208-23": ["本公告頁及申請公告所列資訊未公開具體金額／比例；", "未公告"], "MINUS-1208-24": ["補助額度及比例依公告附件申請須知；本次官方公告本", "未公告"], "MINUS-1208-26": ["屏東縣政府原則暫定補助參展廠商攤位費50%；一般", "攤位費 50%"], "MINUS-1208-27": ["未公開/待確認（官方可取得頁面未能確認縣府補助比", "未公告"], "MINUS-1208-28": ["符合資格團隊之展位費全額補助；其他金額未公開/待", "展位費全額"], "MINUS-1208-31": ["公告載明國內展覽（售）最高新臺幣4萬元、國際競賽", "未公告"], "MINUS-1208-33": ["海外展覽每一展覽每一攤位（至少9平方公尺）最高新", "最高 4 萬元"], "MINUS-1208-34": ["每案補助上限新臺幣3,000萬元為原則；實際核定", "最高 3,000 萬元"]};
 function shortAmount(p){
