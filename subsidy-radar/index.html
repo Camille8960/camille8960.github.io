@@ -69,6 +69,7 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 #subbtn{padding:13px;border:0;border-radius:99px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer}#submsg{font-size:14px}
 footer{margin-top:20px;color:var(--mute);font-size:12px}
 @media(max-width:480px){.line .wide{display:none}}
+.unsub{text-align:center;margin-top:10px}#unsubbtn{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px}#unsubform{margin-top:8px}#unsubform input{margin-bottom:8px}#unsubform>button{border:1px solid var(--mute);background:#fff;border-radius:99px;padding:8px 18px;cursor:pointer;margin-bottom:8px}
 .shows{margin-top:16px;background:#fff8ec;border:1px solid #ffd8b0;border-radius:14px;padding:14px;display:grid;gap:8px}.shows a{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;font-weight:700;font-size:14px}.shows small{color:var(--mute);font-size:12px}
 </style>
 </head>
@@ -133,6 +134,13 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
       <div id="submsg"></div>
     </form>
     <div class="subnote" style="margin-top:6px;text-align:center">加昇揚展覽 LINE 好友，傳「訂閱補助」就可以了。</div>
+    <div class="unsub"><button type="button" id="unsubbtn">取消訂閱</button>
+      <form id="unsubform" hidden>
+        <input name="email" type="email" required placeholder="訂閱時用的 Email"><button type="submit">確認取消</button>
+        <div class="subnote">用 LINE 訂閱的，在 LINE 傳「取消訂閱」就可以了。</div>
+        <div class="subnote" id="unsubmsg"></div>
+      </form>
+    </div>
   </div>
   <p class="subnote">資料僅供參考，申請資格、金額與期限以官方公告為準。</p><footer id="foot"></footer>
 </div>
@@ -288,6 +296,16 @@ $("subform").addEventListener("submit", async e => {
     m.style.color = "#12805c"; m.textContent = "已收到，謝謝！通知功能開通後，有符合的補助會寄給你。"; f.reset();
   }catch(err){ m.style.color = "#b54708"; m.textContent = "訂閱功能測試中，暫時無法送出。"; }
   b.disabled = false;
+});
+$("unsubbtn").addEventListener("click", () => { $("unsubform").hidden = !$("unsubform").hidden; });
+$("unsubform").addEventListener("submit", async e => {
+  e.preventDefault(); const f = e.target, m = $("unsubmsg");
+  m.textContent = "送出中…";
+  try{
+    if(!SUB_URL) throw new Error("no endpoint");
+    await fetch(SUB_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body:JSON.stringify({action:"unsubscribe", email:f.email.value.trim()})});
+    m.textContent = "已取消訂閱，之後不會再寄給你。"; f.reset();
+  }catch(err){ m.textContent = "暫時無法送出，請稍後再試。"; }
 });
 $("foot").textContent = `已收錄 ${PROGRAMS.length} 個方案、監測來源 ${META.source_count} 個` + (META.last_run ? `｜最近一次自動掃描：${META.last_run.slice(0,16).replace("T"," ")}` : "");
 (function(){ const u = new URLSearchParams(location.search);
