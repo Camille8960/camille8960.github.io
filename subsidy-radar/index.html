@@ -68,6 +68,7 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 .chips span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:99px;font-size:13px}.chips input:checked+span{background:var(--accent);color:#fff}
 .consent{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:flex-start}.consent input{width:auto;margin-top:4px}
 #subbtn{padding:13px;border:0;border-radius:99px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer}#submsg{font-size:14px}#linepc{margin-top:12px;border:2px solid #06c755;border-radius:14px;padding:16px;background:#fff;color:#1f2937;font-size:14px;line-height:1.7;text-align:center}#linepc[hidden]{display:none}#linepc .lt{margin:8px 0;padding:8px 10px;background:#f1f5f9;border-radius:8px;font-weight:700;user-select:all;word-break:break-all}#linepc .or{margin-top:10px;color:#475569}#linepc svg{width:180px;height:180px;margin-top:6px}
+#sideLine{display:block;margin-top:8px;border-radius:10px;background:#06c755;color:#fff;font-size:15px;font-weight:700;padding:11px;text-decoration:none}
 footer{margin-top:20px;color:var(--mute);font-size:12px}
 @media(max-width:480px){.line .wide{display:none}}
 .unsub{text-align:center;margin-top:10px}#unsubbtn{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px}#unsubform{margin-top:8px}#unsubform input{margin-bottom:8px}#unsubform>button{border:1px solid var(--mute);background:#fff;border-radius:99px;padding:8px 18px;cursor:pointer;margin-bottom:8px}
@@ -115,7 +116,7 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
   </div>
   <label class="toggle"><input type="checkbox" id="showClosed"> 顯示已截止的方案</label>
 </div>
-<div class="side-sub"><button type="button" id="toSub">有新補助，通知我</button><small>選填，不登記也能查詢</small></div>
+<div class="side-sub"><button type="button" id="toSub">有新補助，通知我</button><a class="line" id="sideLine" href="https://line.me/R/ti/p/@387dfrbm" target="_blank" rel="noopener">用 LINE 訂閱</a><small>選填，不登記也能查詢</small></div>
 </aside>
 <div class="main">
   <div class="count" id="count"></div>
@@ -2592,7 +2593,7 @@ function copyText(t){
   const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;top:0;left:0;opacity:0";
   document.body.appendChild(a); a.select(); let ok = false; try{ ok = document.execCommand("copy"); }catch(e){} a.remove(); return ok;
 }
-document.querySelector("a.line").addEventListener("click", e => {
+document.querySelectorAll("a.line").forEach(a => a.addEventListener("click", e => {
   const t = lineText(), url = "https://line.me/R/oaMessage/%40387dfrbm/?" + encodeURIComponent(t);
   if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){ e.currentTarget.href = url; return; }
   e.preventDefault();
@@ -2605,7 +2606,8 @@ document.querySelector("a.line").addEventListener("click", e => {
     ${q.createSvgTag({cellSize:4, margin:12, scalable:true})}
     <div class="or">還不是好友？<a href="https://line.me/R/ti/p/@387dfrbm" target="_blank" rel="noopener">先加好友</a></div>`;
   box.hidden = false;
-});
+  if(a.id === "sideLine") $("toSub").click(); // 左欄按鈕：捲到 QR code 那一區
+}));
 const SUB_URL = "https://script.google.com/macros/s/AKfycbx0O9GShJiGGHbpPHIjWYylAet9iSKXNXjv3R_j3CkA-fr1wwDEi8ioxpChmVqXT8g_fw/exec";
 function chips(id, name, vals){ $(id).innerHTML = vals.map(v => `<label><input type="checkbox" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join(""); }
 chips("c_region","region",[...new Set(PROGRAMS.map(p=>p.region).filter(r=>r&&r!=="全國"&&r!=="22縣市"))].sort());
