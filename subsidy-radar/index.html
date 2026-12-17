@@ -2559,6 +2559,22 @@ function showList(p){
   if(/食品|農/.test(p.name)) return "";
   return `<div class="shows"><b>可以考慮哪些展？</b>${SHOWS.map(([n,slug]) => `<a href="https://sunriseexpo.com/event/${slug}/" target="_blank" rel="noopener">${n}<span>→</span></a>`).join("")}<small>展覽是否符合本補助資格，請以官方公告為準。</small></div>`;
 }
+// 訂閱當下推薦展覽：回傳追蹤條件與展覽清單
+function picked(){
+  const f = $("subform"), pick = n => [...f.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value);
+  return {region:pick("region"), industry:pick("industry"), kw:f.keywords.value.trim()};
+}
+function recoList(c){
+  // 只勾食品／農業時，只推薦加盟展
+  const food = c.industry.length && c.industry.every(i => /食品|農/.test(i));
+  const list = food ? SHOWS.filter(s => s[1] === "ifs-spring") : SHOWS;
+  return `<div class="shows"><b>推薦您看看這些展覽</b>${list.map(([n,slug]) => `<a href="https://sunriseexpo.com/event/${slug}/" target="_blank" rel="noopener">${n}<span>→</span></a>`).join("")}<small>展覽是否符合補助資格，請以官方公告為準。</small></div>`;
+}
+function recoPopup(c, title, note){
+  const cond = [c.region.join("、") || "全部地區", c.industry.join("、") || "全部產業", c.kw].filter(Boolean).join("｜");
+  $("sheet").innerHTML = `<button id="closeBtn" aria-label="關閉">×</button><h2>${title}</h2><p style="font-size:14px;margin:8px 0">${note}<br>您追蹤的條件：<b>${esc(cond)}</b></p>${recoList(c)}`;
+  $("modal").classList.add("on");
+}
 function openModal(p){
   const st = stateOf(p);
   $("sheet").innerHTML = `<button id="closeBtn" aria-label="關閉">×</button><span class="tag ${st}">${STATE_LABEL[st]}</span><h2>${esc(p.name)}</h2><div class="agency" style="white-space:normal;margin-bottom:12px">${esc(p.agency)}</div><dl>
@@ -2595,7 +2611,7 @@ function copyText(t){
 }
 document.querySelectorAll("a.line").forEach(a => a.addEventListener("click", e => {
   const t = lineText(), url = "https://line.me/R/oaMessage/%40387dfrbm/?" + encodeURIComponent(t);
-  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){ e.currentTarget.href = url; return; }
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){ e.currentTarget.href = url; recoPopup(picked(), "謝謝您！還差一步", "請在 LINE 按「傳送」完成訂閱。"); return; }
   e.preventDefault();
   const ok = copyText(t), box = $("linepc");
   const q = qrcode(0, "L"); q.addData(url); q.make();
@@ -2604,7 +2620,7 @@ document.querySelectorAll("a.line").forEach(a => a.addEventListener("click", e =
     <div>打開電腦上的 LINE →「海外拓銷補助雷達」聊天室 → 貼上（Ctrl+V，Mac 用 ⌘+V）→ 按傳送。</div>
     <div class="or">或用手機掃 QR code，上面這行會自動填好，按傳送就可以了。</div>
     ${q.createSvgTag({cellSize:4, margin:12, scalable:true})}
-    <div class="or">還不是好友？<a href="https://line.me/R/ti/p/@387dfrbm" target="_blank" rel="noopener">先加好友</a></div>`;
+    <div class="or">還不是好友？<a href="https://line.me/R/ti/p/@387dfrbm" target="_blank" rel="noopener">先加好友</a></div>${recoList(picked())}`;
   box.hidden = false;
   if(a.id === "sideLine") $("toSub").click(); // 左欄按鈕：捲到 QR code 那一區
 }));
@@ -2616,11 +2632,12 @@ $("subform").addEventListener("submit", async e => {
   e.preventDefault(); const f = e.target, m = $("submsg"), b = $("subbtn");
   const pick = n => [...f.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value).join("、");
   const body = JSON.stringify({email:f.email.value.trim(), regions:pick("region"), industries:pick("industry"), keywords:f.keywords.value.trim(), page:location.href});
-  b.disabled = true; m.textContent = "送出中…";
+  const c = picked(); b.disabled = true; m.textContent = "送出中…";
   try{
     if(!SUB_URL) throw new Error("no endpoint");
     await fetch(SUB_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body});
-    m.style.color = "#12805c"; m.textContent = "已訂閱！符合的補助會寄到你的信箱，沒看到請找垃圾信匣。"; f.reset();
+    m.style.color = "#12805c"; m.textContent = "已訂閱！符合的補助會寄到你的信箱，沒看到請找垃圾信匣。";
+    recoPopup(c, "訂閱完成，謝謝您！", "符合的補助會寄到您的信箱，沒看到請找垃圾信匣。"); f.reset();
   }catch(err){ m.style.color = "#b54708"; m.textContent = "訂閱功能測試中，暫時無法送出。"; }
   b.disabled = false;
 });
