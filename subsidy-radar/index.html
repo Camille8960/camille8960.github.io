@@ -28,7 +28,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-ra
 #side{background:#fff;border:1px solid var(--line);border-radius:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden}
 .side-body{padding:16px;overflow:auto;min-height:0;flex:1 1 auto}.side-sub{flex:none;border-top:1px solid var(--line);background:#fff8ec;padding:12px 16px;text-align:center}.side-sub small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
 #toSub{width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;padding:11px;cursor:pointer}.cta .line{display:block;text-align:center;text-decoration:none;background:#06c755;border:0;color:#fff;font-weight:700;border-radius:99px;padding:13px}
-.btns{display:grid;grid-template-columns:1fr;gap:10px}.btns #subbtn,.btns .line{width:100%;box-sizing:border-box;font-size:15px;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns #subbtn,.btns .line{width:100%;box-sizing:border-box;font-size:15px;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center}
 html.embed #side{position:relative;top:0;will-change:transform;transition:transform .08s linear}
 .side-h{display:flex;justify-content:space-between;align-items:center;font-size:17px}
 #clearAll{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0}
@@ -67,7 +67,7 @@ html.embed #side{position:relative;top:0;will-change:transform;transition:transf
 .subnote,.lbl{color:var(--mute);font-size:13px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{cursor:pointer}.chips input{display:none}
 .chips span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:99px;font-size:13px}.chips input:checked+span{background:var(--accent);color:#fff}
 .consent{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:flex-start}.consent input{width:auto;margin-top:4px}
-#subbtn{padding:13px;border:0;border-radius:99px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer}#submsg{font-size:14px}
+#subbtn{padding:13px;border:0;border-radius:99px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer}#submsg{font-size:14px}#linepc{margin-top:12px;border:2px solid #06c755;border-radius:14px;padding:16px;background:#fff;color:#1f2937;font-size:14px;line-height:1.7;text-align:center}#linepc[hidden]{display:none}#linepc .lt{margin:8px 0;padding:8px 10px;background:#f1f5f9;border-radius:8px;font-weight:700;user-select:all;word-break:break-all}#linepc .or{margin-top:10px;color:#475569}#linepc svg{width:180px;height:180px;margin-top:6px}
 footer{margin-top:20px;color:var(--mute);font-size:12px}
 @media(max-width:480px){.line .wide{display:none}}
 .unsub{text-align:center;margin-top:10px}#unsubbtn{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px}#unsubform{margin-top:8px}#unsubform input{margin-bottom:8px}#unsubform>button{border:1px solid var(--mute);background:#fff;border-radius:99px;padding:8px 18px;cursor:pointer;margin-bottom:8px}
@@ -88,7 +88,7 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
   <ol class="how">
     <li><b>找補助</b>用搜尋或篩選條件，找地區與產業相符的方案</li>
     <li><b>看內容</b>點方案看適用對象、金額、期限與官方公告</li>
-    <li><b>收通知（選填）</b>想收到消息，可留 Email；不留也能查詢</li>
+    <li><b>收通知（選填）</b>想收到消息，可留 Email 或用 LINE；不留也能查詢</li>
   </ol>
   <details><summary>常見問題</summary>
     <dl class="faq">
@@ -131,13 +131,15 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
       <div class="lbl">產業（可複選，不選＝全部）</div><div class="chips" id="c_industry"></div>
       <input name="keywords" placeholder="其他關鍵字（選填，例：食品展、東京、AI）">
       <label class="consent"><input type="checkbox" name="consent" required> 我同意昇揚展覽使用我的 Email 寄送補助通知，之後可隨時退訂。</label>
-      <div class="btns"><button type="submit" id="subbtn">送出</button></div>
+      <div class="btns"><button type="submit" id="subbtn">送出</button><a class="line" href="https://line.me/R/ti/p/@387dfrbm" target="_blank" rel="noopener"><span class="wide">也可以</span>用 LINE 訂閱</a></div>
       <div id="submsg"></div>
+      <div id="linepc" hidden></div>
     </form>
+    <div class="subnote" style="margin-top:6px;text-align:center">用 LINE 訂閱：先勾上面的地區和產業，再按綠色按鈕。不用填 Email。</div>
     <div class="unsub"><button type="button" id="unsubbtn">取消訂閱</button>
       <form id="unsubform" hidden>
         <input name="email" type="email" required placeholder="訂閱時用的 Email"><button type="submit">確認取消</button>
-        
+        <div class="subnote">用 LINE 訂閱的，在 LINE 傳「取消訂閱」就可以了。</div>
         <div class="subnote" id="unsubmsg"></div>
       </form>
     </div>
@@ -147,6 +149,2304 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
 </div>
 </div>
 
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
 <script>
 let PROGRAMS = [{"id": "CENTRAL-TRADE-COMPANY-2027-01", "name": "經濟部辦理116年度第1次補助公司或商號參加海外國際展覽", "year": "2027", "agency": "經濟部國際貿易署／台北市進出口商業同業公會", "level": "中央", "type": "直接補助", "industries": ["一般產業", "新創", "新南向農業"], "applicant": "台灣登記公司或商號", "scope": "海外實體國際展覽", "eligibility": "貿易署登記；通常需前一年出進口實績；新創及拓展新南向農業業者不受實績限制", "amount": "新創／新南向農業全年上限40萬元；其他全年40–80萬元", "expenses": "海外實體國際展覽，依公告申請須知", "open": "2026-10-21", "deadline": "2026-11-23", "period": "2027年度", "status": "已查核／申請截止", "official_url": "https://www.trade.gov.tw/Pages/Detail.aspx?nodeID=39&pid=821443", "evidence": "公告受理116年度第1次公司或商號海外國際展覽申請；受理至115-11-23", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-TRADE-01", "note": "保留為歷史資料；下期公告需重新確認日期與額度", "level_group": "中央", "region": "全國", "deadline_iso": "2026-11-23"}, {"id": "CENTRAL-TRADE-ASSOC-2027-H1", "name": "經濟部116年上半年補助公協會海外參展建置臺灣館及辦理展覽加值活動", "year": "2027", "agency": "經濟部國際貿易署", "level": "中央", "type": "公協會展團／台灣館", "industries": ["依展會及公協會計畫"], "applicant": "符合資格之公協會", "scope": "2027上半年海外展會；台灣館及展覽加值活動", "eligibility": "輸出入相關同業公會及辦理貿易相關業務之非營利法人／團體，依申請須知", "amount": "依展覽國家／地區、攤位及計畫審查；公告附件載明上限", "expenses": "建置台灣館、展覽加值活動等公告項目", "open": "2026-11-23", "deadline": "2026-12-23", "period": "2027上半年", "status": "申請中", "official_url": "https://wto.trade.gov.tw/Pages/Detail.aspx?nodeID=39&pid=822462", "evidence": "公告受理至115-12-23；附件為申請須知與補助規範", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-TRADE-02", "note": "企業通常透過受補助公協會展團參與；不可直接視為企業現金補助", "level_group": "中央", "region": "全國", "deadline_iso": "2026-12-23"}, {"id": "CENTRAL-TRADE-ASSOC-RECURRING", "name": "經濟部116年補助公協會參加國際展覽計畫", "year": "2027", "agency": "經濟部國際貿易署", "level": "中央", "type": "公協會展團／貿易推廣", "industries": ["跨產業"], "applicant": "輸出入相關公協會及符合規定之非營利法人／財團法人／社會團體", "scope": "2027年度國內外實體國際展覽", "eligibility": "依116年度申請須知；展覽須符合國際展覽條件", "amount": "依公告及審查核定；本期公告未在頁面摘要列出固定單案額度", "expenses": "依申請須知及核定計畫", "open": "2026-10-21", "deadline": "2026-11-23", "period": "2027年度", "status": "已查核／申請截止", "official_url": "https://www.trade.gov.tw/Pages/Detail.aspx?dl_DateRange=all&history=&nodeID=39&pageindex=1&pid=821426&txt_ED=&txt_Keyword=&txt_SD=", "evidence": "116年度公協會參加國際展覽計畫申請須知；受理至115-11-23；實體展覽需符合公告條件", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-TRADE-03", "note": "保留舊年度資料另列；新公告額度以附件申請須知為準", "level_group": "中央", "region": "全國", "deadline_iso": "2026-11-23"}, {"id": "CENTRAL-TRADE-FAQ", "name": "經濟部國際貿易署企業及公協會參展補助 FAQ", "year": "常態", "agency": "經濟部國際貿易署", "level": "中央", "type": "制度型資源／申請入口", "industries": ["跨產業"], "applicant": "依企業或公協會資格", "scope": "海外實體國際展覽", "eligibility": "企業或公協會依各年度公告期間線上申請；資格與取消變更規則以FAQ及當期公告為準", "amount": "企業每攤位9平方公尺上限12萬元；每增1攤位增1萬元；每展上限16萬元；公協會依公告", "expenses": "場地租金及公告可列支項目；當期公告可能擴增", "open": "企業通常10–11月申請次年上半年；4–5月申請當年下半年", "deadline": "依年度公告", "period": "依年度公告", "status": "常態監測", "official_url": "https://www.trade.gov.tw/FAQ/Detail.aspx?nodeid=4703", "evidence": "FAQ載明企業、公協會資格、申請期程、額度與取消變更規則", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-TRADE-04", "note": "FAQ不是單一期別公告；入庫需連結當期正式公告", "level_group": "中央", "region": "全國", "deadline_iso": null}, {"id": "CENTRAL-TRADE-OVERSEAS-MARKET", "name": "115年度補助企業布建海外通路計畫", "year": "2026", "agency": "經濟部國際貿易署", "level": "中央", "type": "海外拓銷／通路補助", "industries": ["跨產業"], "applicant": "出進口廠商登記之公司或商號", "scope": "海外據點、代理商／經銷商等通路布建（不含參展、拓銷團、買主媒合）", "eligibility": "出進口廠商登記之公司或商號；每家限1案；詳依申請須知", "amount": "單一企業每案最高500萬元；多家聯合每案最高2,000萬元；企業自籌50%以上", "expenses": "海外新設據點、展示中心、服務中心、發貨倉庫、代理商／經銷商等公告項目", "open": "2026-05-29", "deadline": "2026-10-30", "period": "自核定日至2027-11-30", "status": "已查核／申請截止", "official_url": "https://wto.trade.gov.tw/Pages/Detail.aspx?nodeID=39&pid=816187", "evidence": "國貿署公告：受理115-05-29至115-10-30", "last_checked": "2026-12-16", "review": "已查核", "source_id": "SRC-TRADE-05", "note": "本年度已截止，下年度公告待監測", "level_group": "中央", "region": "全國", "deadline_iso": "2026-10-30"}, {"id": "HCCG-EXHIBIT-2026", "name": "115年度新竹市政府鼓勵廠商國外參展補助計畫", "year": "2026", "agency": "新竹市政府／產業發展處", "level": "地方／新竹市", "type": "直接補助", "industries": ["跨產業", "新青創"], "applicant": "公司或商業登記所在地在新竹市", "scope": "2026年國外展覽", "eligibility": "依法登記於新竹市；外國公司在台分公司除外；新青創優先", "amount": "最高12萬元；最高不超過補助項目總經費50%；每家公司限1案", "expenses": "場地租金及場地佈置費", "open": "公告日起", "deadline": "2026-08-31", "period": "2026-01-01至2026-12-31", "status": "已查核／申請截止", "official_url": "https://dep-construction.hccg.gov.tw/uploaddowndoc?file=downloadfile%2F202604291319172.pdf&filedisplay=115%E5%B9%B4%E5%BA%A6%E6%96%B0%E7%AB%B9%E5%B8%82%E6%94%BF%E5%BA%9C%E9%BC%93%E5%8B%B5%E5%BB%A0%E5%95%86%E5%9C%8D%E5%8F%83%E5%B1%95%E8%A3%9C%E5%8A%A9%E8%A8%88%E7%95%AB.pdf&flag=doc", "evidence": "計畫載明最高12萬元、50%上限、申請至115-08-31", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-HCCG-01", "note": "PDF檔；正式申請仍以市府公告及附件為準", "level_group": "地方", "region": "新竹市", "deadline_iso": "2026-08-31"}, {"id": "CHCG-EXHIBIT-2026", "name": "2026彰化縣產業國際參展輔導計畫案", "year": "2026", "agency": "彰化縣政府", "level": "地方／彰化縣", "type": "直接補助", "industries": ["跨產業"], "applicant": "依法於彰化縣登記之公司、行號或工廠", "scope": "2026年國外國際展覽", "eligibility": "依法於本縣登記；外國公司在本縣分公司除外；須於攤位張貼彰化縣政府識別", "amount": "每家每次5萬元；同一年度限1次；計畫總經費600萬元", "expenses": "海外國際展覽參展費用，依計畫規範核銷", "open": "公告日起", "deadline": "依公告／額度用罄", "period": "2026-01-01至2026-12-31", "status": "已查核／期別可能結束", "official_url": "https://www.chcg.gov.tw/DTO/greenenergy/getFile.aspx?did=27897&file=2&file_id=542692&type=2", "evidence": "計畫載明每家每次5萬元、年度1次、2026全年國外展覽", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-CHCG-01", "note": "需再確認是否有116年度續辦公告", "level_group": "地方", "region": "彰化縣", "deadline_iso": null}, {"id": "NTPC-EXHIBIT-2027-H1", "name": "116年度新北市政府經濟發展局鼓勵廠商國內外參展補助申請辦法", "year": "2027", "agency": "新北市政府經濟發展局", "level": "地方／新北市", "type": "直接補助／團體參展", "industries": ["跨產業"], "applicant": "新北市公司、行號、工廠及工商團體", "scope": "國內外實體及線上展售；第1梯次展售期115-12-01至116-06-15", "eligibility": "依法於新北市完成登記；個別廠商或工商團體依辦法申請；不得重複申請其他政府參展補助", "amount": "依梯次及個案審查核定；以申請辦法為準", "expenses": "國內外工商展售活動，實體及線上依辦法", "open": "2026-11-16", "deadline": "2027-03-01", "period": "2026-12-01至2027-06-15", "status": "申請中／依梯次", "official_url": "https://port.economic.ntpc.gov.tw/Api/News/Page?id=8333", "evidence": "第1梯次受理115-11-16至116-03-01；第2梯次另定；含防重複申請規則", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-NTPC-01", "note": "頁面未在摘要顯示固定單案上限，勿自行填額", "level_group": "地方", "region": "新北市", "deadline_iso": "2027-03-01"}, {"id": "TAINAN-EXHIBIT-2026", "name": "115年度臺南市獎勵廠商辦理會議與展覽及國外與本市參展補助計畫", "year": "2026", "agency": "臺南市政府經濟發展局", "level": "地方／臺南市", "type": "直接補助／會展獎勵", "industries": ["跨產業"], "applicant": "依法設立之本市公司、商業、工廠等；另有會展主辦對象", "scope": "國外展覽及本市展覽／會議", "eligibility": "本市依法設立公司、商業、工廠可依計畫申請；細節以申請須知", "amount": "待從申請須知確認；目前官方摘要確認為獎勵參展計畫", "expenses": "依計畫公告項目", "open": "依公告", "deadline": "依公告", "period": "2026年度", "status": "已查核／金額待補", "official_url": "https://startup.sme.gov.tw/home/modules/funding/detail/index.php?sId=142", "evidence": "新創圓夢網轉載官方計畫名稱與適用對象；金額與期限需讀原始附件", "last_checked": "2026-11-30", "review": "已查核／部分欄位待補", "source_id": "SRC-TAINAN-01", "note": "保留為已定位、非完整金額查核", "level_group": "地方", "region": "臺南市", "deadline_iso": null}, {"id": "SME-GCAMP-2026", "name": "鏈結國際創育機構發展計畫／國際創新創業訓練營 G CAMP", "year": "2026", "agency": "經濟部中小及新創企業署／資策會", "level": "中央／新創", "type": "非現金資源／國際鏈結", "industries": ["新創"], "applicant": "種子期至擴張期新創", "scope": "國際培訓、國際展會與商務交流、1對1媒合", "eligibility": "依計畫徵選條件；非一般企業攤位現金補助", "amount": "提供國際課程、顧問、商務媒合及國際鏈結；金額不適用", "expenses": "國際培訓、展會及商務交流資源", "open": "2026-03-05／2026-04-07", "deadline": "2026-04-05／2026-06-12", "period": "2026-01-09至2026-12-18", "status": "已查核／期別結束", "official_url": "https://startup.sme.gov.tw/home/m/modules/funding/detail/index.php?sId=83", "evidence": "官方頁載明國際鏈結、展會與商務媒合，及兩場申請期程", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-SME-01", "note": "分類為非現金資源，勿標示為現金補助", "level_group": "中央", "region": "全國", "deadline_iso": null}, {"id": "SME-STARTUP-EXHIBITION-2026", "name": "協助新創國際鏈結及展會競賽", "year": "2026／依公告", "agency": "經濟部中小及新創企業署", "level": "中央／新創", "type": "新創展會／競賽", "industries": ["新創"], "applicant": "新創企業／團隊依各子計畫", "scope": "國際展會、展會競賽及國際鏈結", "eligibility": "以各子計畫公告資格為準", "amount": "依個別子計畫公告；本筆不推估金額", "expenses": "依個別子計畫公告", "open": "依個別公告", "deadline": "依個別公告", "period": "依個別公告", "status": "常態監測／部分查核", "official_url": "https://wwwcdn.sme.gov.tw/article-tw-2891-13907", "evidence": "官方計畫總覽頁已定位；需逐一展開子計畫公告後補完整條件", "last_checked": "2026-11-30", "review": "已查核／部分欄位待補", "source_id": "SRC-SME-02", "note": "保留為總入口，不與子計畫重複計數", "level_group": "中央", "region": "全國", "deadline_iso": null}, {"id": "FINDIT-EXHIBITION-2026-27", "name": "2026/2027精選國際新創展會一覽", "year": "2026／2027", "agency": "經濟部中小及新創企業署 FINDIT", "level": "中央／新創", "type": "展會資訊／非補助", "industries": ["新創"], "applicant": "新創團隊", "scope": "COMEUP、TechGALA、NextRise、IVS等國際展會", "eligibility": "非補助申請；活動資格與是否有政府計畫須逐案查核", "amount": "不適用", "expenses": "展會資訊、活動與可能的政府計畫入口", "open": "不適用", "deadline": "依各活動", "period": "2026／2027", "status": "常態監測", "official_url": "https://findit.sme.gov.tw/Activity/Details/2277", "evidence": "頁面明確提醒未公布2027日期者僅列2026日期，不能視為2027確定展期", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-FINDIT-01", "note": "作為展會與政府計畫交叉監測，不標示補助", "level_group": "中央", "region": "全國", "deadline_iso": null}, {"id": "TAICCA-SPRING-2027", "name": "2027年春季臺灣館徵件／共掛展位與行銷資源", "year": "2027", "agency": "文化內容策進院", "level": "中央／文創IP", "type": "展團／非現金資源", "industries": ["影視／文創IP"], "applicant": "影視製作業、發行者及符合徵件條件業者", "scope": "2027香港國際影視展、法國里爾 Series Mania等春季展會", "eligibility": "依文策院徵件問卷、展位與資源條件；共掛展位名額有限", "amount": "未知", "expenses": "共掛展位／展證／行銷資源；費用負擔依官方徵件規則，現金補助未知", "open": "公告日起", "deadline": "2026-12-31 23:59（問卷）", "period": "2027春季展會", "status": "申請中", "official_url": "https://taicca.tw/latest_news/plan_bulletin/detail/462?industrys%5B0%5D=7", "evidence": "官方頁載明2026-12-31問卷期限、共掛展位3名額及資源使用責任", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-TAICCA-01", "note": "與電視業海外行銷補助分開；不得混為同一方案", "level_group": "中央", "region": "全國", "deadline_iso": null}, {"id": "TPE-BIO-2027", "name": "2027年北美生物科技產業展（BIO 2027）臺北展示區參展廠商遴選", "year": "2027", "agency": "臺北市政府產業發展局", "level": "地方／臺北市", "type": "展團／非現金資源", "industries": ["生技"], "applicant": "臺北市績優生技企業", "scope": "美國費城 BIO 2027；2027-06-07至2027-06-10", "eligibility": "公開徵選4至6家有拓展海外市場企圖心之臺北市績優生技企業", "amount": "未知", "expenses": "展前輔導、展中媒合、展後追蹤；其他費用未知", "open": "公告日起", "deadline": "未知", "period": "2027-06-07至2027-06-10", "status": "申請中／期限未知", "official_url": "https://doed.gov.taipei/News_Content.aspx?n=E6AB8A3B0931765D&s=07AFC6411DB3BDA2&sms=7335C63E63BF46FA", "evidence": "官方公告徵選4至6家臺北市績優生技企業，並載明展期與輔導媒合安排", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-CITY-TAIPEI", "note": "公告未明載補助金額與申請截止日，保留未知", "level_group": "地方", "region": "臺北市", "deadline_iso": null}, {"id": "TYCG-TOKYO-FOOD-2027", "name": "2027年東京國際食品展－桃園館參展規範及報名表", "year": "2027", "agency": "桃園市政府經濟發展局", "level": "地方／桃園市", "type": "展團／非現金資源", "industries": ["食品／地方品牌"], "applicant": "桃園市金牌好禮、觀光工廠及創立於本市之品牌", "scope": "2027年東京國際食品展／桃園館", "eligibility": "官方公告載明歡迎本市金牌好禮、觀光工廠及創立於本市之品牌參加", "amount": "未知", "expenses": "參展規範及報名安排；費用與補助未知", "open": "公告日起", "deadline": "未知", "period": "2027年東京國際食品展", "status": "申請中／期限未知", "official_url": "https://edb.tycg.gov.tw/News_Content.aspx?n=3749&s=1908663&sms=9954", "evidence": "官方公告說明桃園館目的、適用品牌類型與報名規範；未載明金額與截止日", "last_checked": "2026-11-30", "review": "已查核", "source_id": "SRC-CITY-TAOYUAN", "note": "不得推定為現金補助；待補公告附件或報名期限", "level_group": "地方", "region": "桃園市", "deadline_iso": null, "link_alert": "系統於自動檢查時發現此官方連結已失效（404/410），資料待重新查核，請以主辦單位官網公告為準。"}, {"id": "MINUS-1208-02", "name": "雲林縣115年度海外食品展參展計畫（2026東京、新加坡、泰國國際食品展組團徵展）", "year": "", "agency": "雲林縣政府農業處", "level": "地方／雲林縣", "type": "未知", "industries": [], "applicant": "", "scope": "雲林縣；公告對象為本縣生產優質農特產品且具外銷潛力之農民團體及農產品加工業者。", "eligibility": "依各展參展作業規範申請；縣府以外銷潛力、出口實績、有效認證及配合政府政策等條件擇優錄取。個別資格細節依各展作業規範，未公開/待確認。", "amount": "未公開/待確認；公告稱參展經費分攤另案通知入選廠商，未載明補助金額、比例或是否免收展位費。", "expenses": "縣府組團赴東京國際食品展、新加坡國際食品展及泰國國際食品展參展；預計提供標準攤位場地，展位數及費用負擔另通知。差旅、裝潢、運費是否補助未公開/待確認。", "open": "", "deadline": "未知", "period": "公開報名自2025-09-05起至2025-09-16止；東京展原公告日期欄位文字與展名年份疑有誤植，其餘展期列為2026-04-21至24新加坡、2026-05-26至30泰國。", "status": "待查核／Manus初查：申請中", "official_url": "https://ws.yunlin.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTAzL3JlbGZpbGUvMTIzMzkvNTYwNzM5LzNkYmQ1MTk1LTI5NjYtNGE4Ny1hMjhmLTk1MDNlNDY2NjI0Ny5wZGY%3D&n=MTE0eWYyODc0OF8wNTExMTAwOTIxMF9ESS5QREY%3D", "evidence": "已開啟雲林縣政府正式公文PDF。公文發文日2025-09-05，徵件截止2025-09-16；明定入選經費分攤另案通知，且擇優錄取。原公文所列東京展期文字存在年份/星期疑似錯誤，故不據此推定展期或補助額。", "last_checked": "2026-12-08", "review": "待查核", "source_id": "SRC-MINUS-1208-02", "note": "Manus 2026-12-08 研究；徵展已截止；公告為2026年度展會之組團徵選，不是查核日仍開放申請之補助。公告稱經費分攤另案通知，故不視為已確認免費名額。", "level_group": "地方", "region": "雲林縣", "deadline_iso": null, "state_hint": "open"}, {"id": "MINUS-1208-03", "name": "臺南市全球經貿合作拓展推動計畫（115年海外拓銷共同參展及商機媒合）", "year": "", "agency": "臺南市政府經濟發展局；執行單位：工業技術研究院", "level": "地方／臺南市", "type": "未知", "industries": [], "applicant": "", "scope": "臺南市企業參加泰國、日本、德國海外展會及拓銷活動。", "eligibility": "公告面向本市企業；115年規劃禮品家居品、塑橡膠、汽車零配件產業，每場預計邀集6至10家。個別產業遴選條件未公開/待確認。", "amount": "非公告現金補助；參展費、差旅費、展位或裝潢費是否免費/由計畫負擔，未公開/待確認。", "expenses": "共同參展、潛在買家商機媒合會及潛在合作企業參訪等海外拓銷推廣活動。", "open": "", "deadline": "2026-09-12", "period": "官方列出的展會日期為泰國曼谷國際塑橡膠工業展115/6/17-6/20、日本東京國際禮品及家居品展115/6/24-6/26、德國法蘭克福汽車零配件展115/9/8-9/12；報名截止日期未公開/待確認。", "status": "已查核／展期已過", "official_url": "https://www.tainan.gov.tw/News_Content.aspx?n=13371&s=8811778", "evidence": "已開啟臺南市政府官方計畫公告；公告稱誠摯邀請本市企業報名並載明產業、三地展期及聯絡方式，但未說明費用補助比例、免費名額數或報名期限。故以已公告海外拓銷參展機會列示，相關費用資訊標待確認。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-03", "note": "公告所列展覽已於2026年9月前結束，截止日欄以最後一檔展期結束日標示。", "level_group": "地方", "region": "臺南市", "deadline_iso": "2026-09-12", "state_hint": "open"}, {"id": "MINUS-1208-04", "name": "臺中市政府首波公會海外參展補助（2025年關稅衝擊專案）", "year": "", "agency": "臺中市政府經濟發展局", "level": "地方／臺中市", "type": "未知", "industries": [], "applicant": "", "scope": "海外展覽；受補助者為公告所述受關稅影響產業之9家同業公會，並要求補助款用於臺中市參展廠商。", "eligibility": "此為市府首波已核定補助公會方案，官方公告描述工具機、手工具、自行車、金屬製品、光電面板及航太等產業公會；非現行開放的一般企業個別申請方案。", "amount": "補助不得超過申請計畫總經費50%；每家核定金額未公開/待確認。", "expenses": "場地租金、場地佈置費、產品網頁製作翻譯、線上平台建置費；同業公會須將8成以上補助款用於臺中市參展廠商。", "open": "", "deadline": "未知", "period": "官方於2025年5月21日公告首波補助到位；申請期間未公開/待確認。", "status": "待查核／Manus初查：申請中", "official_url": "https://www.taichung.gov.tw/8868/8872/9962/2990853", "evidence": "已開啟臺中市政府公告，載明首波補助2,500萬元、9家公會、補助上限50%、補助項目及至少80%款項用於臺中參展廠商。2026年成果公告：https://www.taichung.gov.tw/3193460/post；該成果消息並非新申請公告。", "last_checked": "2026-12-14", "review": "待查核", "source_id": "SRC-MINUS-1208-04", "note": "公告頁僅確認補助比例上限50%，未載申請期間，尚未完成核對。", "level_group": "地方", "region": "臺中市", "deadline_iso": null, "state_hint": "open"}, {"id": "MINUS-1208-05", "name": "116年度「桃園市政府經濟發展局獎勵中小企業參與工商展覽補助計畫」", "year": "", "agency": "桃園市政府經濟發展局", "level": "地方／桃園市", "type": "未知", "industries": [], "applicant": "", "scope": "桃園市登記之公司或商業；符合條件之工商團體或至少5家桃園公司／商業自行組團。國外工商展覽適用。", "eligibility": "公司或商業登記所在地須在桃園市（市內之外國公司除外）；團體成員至少5家且各自符合桃園登記資格。每一申請人每年限申請一項展覽；同一展覽已獲其他政府機關補助不得重複申請。", "amount": "公司或商業：國外展每展每攤最高新臺幣3萬元、最多2攤；工商團體或自行組團：國外展每攤最高4萬元、每團體成員展位補助上限2攤，國外展總上限60萬元。補助不得超過計畫總經費40%。", "expenses": "場地租金、場地布置／裝潢費、文宣廣告費及運輸費等；須依申請須知核銷。", "open": "", "deadline": "2027-02-26", "period": "2027-01-01至2027-12-31", "status": "已查核／申請中", "official_url": "https://edb.tycg.gov.tw/News_Content.aspx?n=3749&s=1601778", "evidence": "已開啟經發局116年度正式公告及其申請須知PDF；公告列明申請期限、適用對象與聯絡窗口，須知載明國外展補助上限、經費項目及40%上限。市府補助專區亦列該公告。", "last_checked": "2026-12-14", "review": "已查核／部分欄位待補", "source_id": "SRC-MINUS-1208-05", "note": "補助金額列於公告附件，本次未開啟附件核對。", "level_group": "地方", "region": "桃園市", "deadline_iso": "2027-02-26", "state_hint": "open"}, {"id": "MINUS-1208-07", "name": "116年度花蓮縣農特產品推廣參加國內外食品展會及通路行銷補助申請及核銷作業", "year": "", "agency": "花蓮縣政府農業處", "level": "地方／花蓮縣", "type": "未知", "industries": [], "applicant": "花蓮縣各鄉鎮市公所、各級農民團體及合作社", "scope": "花蓮縣；項目明確涵蓋國內外食品展會與通路行銷。", "eligibility": "本縣各鄉（鎮、市）公所、本縣各級農民團體及合作社。", "amount": "每案不超過新臺幣60萬元；補助比例原則不超過計畫經費70%。全案概估預算新臺幣1,000萬元，經費提前用罄即停止受理。116年度預算尚待法定程序，預算遭刪減或刪除時縣府得調整補助額。", "expenses": "花蓮縣農產品推廣行銷活動；公告列舉講師鐘點費、裁判費、主持費、場地及器材租金、佈置費、國內旅費、運費、材料費、廣告宣傳費、雜支及宣導品。雜支原則不得超過業務費總經費10%，超過須詳列。海外展會可用項目細節未公開／待確認。", "open": "", "deadline": "2027-12-31", "period": "自公告日起至民國116年12月31日止（西元2027年12月31日）；逾期不受理。", "status": "已查核／申請中", "official_url": "https://lam.hl.gov.tw/News_Content.aspx?n=11855&sms=16229&s=232031", "evidence": "已開啟花蓮縣政府農業處公告全文；公告名稱明示國內外食品展會，並列出資格、補助上限、比例與期間。此補助對象是地方公所、農民團體及合作社，不是一般個別公司。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-07", "note": "公告頁所列對象為公所、農民團體及合作社；一般公司請先向縣府確認資格。116年度預算尚待法定程序。", "level_group": "地方", "region": "花蓮縣", "deadline_iso": "2027-12-31", "state_hint": "open"}, {"id": "MINUS-1208-11", "name": "115年度「臺北市補助工商團體及廠商推展貿易計畫」", "year": "", "agency": "臺北市政府產業發展局（執行單位：社團法人中華民國全國中小企業總會）", "level": "地方／臺北市", "type": "未知", "industries": [], "applicant": "", "scope": "臺北市登記之營利事業或立案工商團體；國外展覽須為國際性實體展覽（參展廠商來自3個國家或地區以上，含我國）。", "eligibility": "廠商須依公司法、商業登記法或有限合夥法於臺北市完成登記；不含登記於臺北市之分公司或外國公司。工商團體須依相關法令於臺北市立案且稅籍所在地在臺北市。115年度原則上每一單位申請合計不超過2案，同一展覽不得重複申請；不得就已由政府機關補助或委辦的同一內容重複申請。公告另列受美國關稅影響者之加碼要件。", "amount": "國外展覽：個別廠商每案最高新臺幣8萬元；直接或間接受美國關稅影響並提出佐證者每案最高10萬元。工商團體按每家臺北市參展廠商最高8萬元（關稅受影響者最高10萬元）計，單案最高100萬元（關稅加碼案最高120萬元）。採擇優補助至計畫經費用罄，並非固定核給額。", "expenses": "國外展覽補助場地租金費及場地佈置費；本項不含差旅費。", "open": "", "deadline": "2026-04-07", "period": "受理申請：民國115年3月2日至4月7日；計畫執行：民國115年1月1日至12月31日。", "status": "已查核／申請截止", "official_url": "https://doed.gov.taipei/News_Content.aspx?n=E6AB8A3B0931765D&sms=7335C63E63BF46FA&s=739666E1107B652F", "evidence": "已開啟臺北市產業發展局115年度受理公告，公告明載申請資格、國外展覽定義、補助項目、額度、期間及服務窗口。公告載明資料更新時間為民國115年5月20日。此處只計臺北市政府方案，不將其他縣市計畫列入。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-11", "note": "Manus 2026-12-08 研究；115年度申請已截止；本年度公告列明執行至115年12月31日。查核日尚未找到臺北市116年度同名計畫受理公告，後續年度是否續辦及期限待確認。", "level_group": "地方", "region": "臺北市", "deadline_iso": "2026-04-07", "state_hint": "unknown"}, {"id": "MINUS-1208-12", "name": "115年社會創新海外拓展計畫（海外參展計畫等三種海外拓展路徑）", "year": "", "agency": "經濟部中小及新創企業署；執行聯絡單位：KPMG安侯永續發展顧問股份有限公司", "level": "中央", "type": "未知", "industries": [], "applicant": "", "scope": "全國性，包含宜蘭縣符合資格的社會創新組織；不是一般企業普遍適用的展覽現金補助。", "eligibility": "須登錄於經濟部中小及新創企業署社會創新組織登錄資料庫；公司登記單位優先考量，並須無刑事違法情事。海外參展路徑以有意拓展海外商務網絡之組織為對象。", "amount": "海外參展採主辦單位直接籌辦聯合展位／展務，非固定現金補助；可遴選12家。機票、住宿、產品運送及現場日語翻譯由參團者自行負擔；執行獎金金額只適用另一「海外合作提案挑戰賽」前三名，非參展補助。", "expenses": "海外參展計畫提供臺灣永續選物館聯合展位、展務執行、行前培訓、當地交流及快閃活動；2026指定日本LIFESTYLE Week Tokyo Summer展。", "open": "", "deadline": "2026-04-22", "period": "報名至2026年4月22日17時；指定展會為2026年6月24日至26日。", "status": "已查核／申請截止", "official_url": "https://startup.sme.gov.tw/sitaiwan/Home/News?Fid=1421", "evidence": "已開啟中小及新創企業署社會創新平台公告；內容列報名期限、社創資料庫登錄條件、具名海外展會、可提供的免費聯合展位及參團者自付項目，並附獲選名單，確認本年度已結束。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-12", "note": "Manus 2026-12-08 研究；已截止且指定展會已完成；下一年度計畫未公開/待確認。", "level_group": "中央", "region": "全國", "deadline_iso": "2026-04-22", "state_hint": "unknown"}, {"id": "MINUS-1208-13", "name": "「2027新加坡國際食品展」嘉義市特色食品推廣計畫參展徵選", "year": "", "agency": "嘉義市政府建設處", "level": "地方／嘉義市", "type": "未知", "industries": [], "applicant": "", "scope": "海外：新加坡；嘉義市政府主辦之嘉義市特色食品推廣計畫。", "eligibility": "嘉義市特色食品業者適用資格及名額：未公開/待確認；官方最新消息刊載參展徵選簡章標題。", "amount": "未公開/待確認。", "expenses": "官方公告標題可確認為嘉義市特色食品推廣及參展徵選；展位、裝潢、差旅等補助項目未公開/待確認。", "open": "", "deadline": "未知", "period": "官方最新消息於2026-11-30刊載；申請截止日及展會日期未公開/待確認。", "status": "待查核／Manus初查：待確認", "official_url": "https://economic.chiayi.gov.tw/News.aspx?n=4&sms=9000", "evidence": "已開啟嘉義市政府建設處官方最新消息頁，頁面列出2026-11-30公告標題。頁面未呈現簡章連結或細節，故不推定申請資格、名額、補助金額或期限。", "last_checked": "2026-12-08", "review": "待查核", "source_id": "SRC-MINUS-1208-13", "note": "Manus 2026-12-08 研究；官方徵選簡章公告；個別簡章內容及受理狀態無法由公告清單確認，列待確認。", "level_group": "地方", "region": "嘉義市", "deadline_iso": null, "state_hint": "unknown"}, {"id": "MINUS-1208-14", "name": "「2027東京國際食品展」嘉義市特色食品推廣計畫參展徵選", "year": "", "agency": "嘉義市政府建設處", "level": "地方／嘉義市", "type": "未知", "industries": [], "applicant": "", "scope": "海外：日本東京；嘉義市政府主辦之嘉義市特色食品推廣計畫。", "eligibility": "嘉義市特色食品業者適用資格及名額：未公開/待確認；官方最新消息刊載參展徵選簡章標題。", "amount": "未公開/待確認。", "expenses": "官方公告標題可確認為嘉義市特色食品推廣及參展徵選；展位、裝潢、差旅等補助項目未公開/待確認。", "open": "", "deadline": "未知", "period": "官方最新消息於2026-11-30刊載；申請截止日及展會日期未公開/待確認。", "status": "待查核／Manus初查：待確認", "official_url": "https://economic.chiayi.gov.tw/News.aspx?n=4&sms=9000", "evidence": "已開啟嘉義市政府建設處官方最新消息頁，頁面列出2026-11-30公告標題。頁面未呈現簡章連結或細節，故不推定申請資格、名額、補助金額或期限。", "last_checked": "2026-12-08", "review": "待查核", "source_id": "SRC-MINUS-1208-14", "note": "Manus 2026-12-08 研究；官方徵選簡章公告；個別簡章內容及受理狀態無法由公告清單確認，列待確認。", "level_group": "地方", "region": "嘉義市", "deadline_iso": null, "state_hint": "unknown"}, {"id": "MINUS-1208-15", "name": "2027英國國際食品飲料展（IFE）-花蓮館 參展廠商報名暨評選方法說明", "year": "", "agency": "花蓮縣政府農業處農產運銷科", "level": "地方／花蓮縣", "type": "未知", "industries": [], "applicant": "", "scope": "花蓮縣業者赴英國倫敦參展；展覽地點為ExCel國際會展中心。", "eligibility": "合法登記之食品、農產相關廠商、農民團體（農漁會、合作社）或持有合法產銷班證明之花蓮個體農友；產品須具花蓮在地特色或外銷潛力，且符合英國／歐盟進口規範。預計遴選6至10家或以上，依評選與展位情形調整。", "amount": "非現金補助計畫；參展錄取者須繳新臺幣1萬元報名費。縣府承辦花蓮館及所列物流、宣傳等服務，並未公告攤位／裝潢等逐項補助金額或比例。", "expenses": "報名費包含台英國際物流（基本樣品量）、英國境內運費、出口報關與文件檢驗處理費、英國進口基本關稅、花蓮專區網頁及聯合廣告宣傳；不含隨行人員機票、住宿、膳食與當地交通。", "open": "", "deadline": "2026-09-01", "period": "展期2027年4月5日至7日。第一階段意願普查至2026年9月1日；正式報名及文件期限由縣府通知初篩合格者。", "status": "已查核／申請截止", "official_url": "https://lam.hl.gov.tw/News_Content.aspx?n=11855&s=213956", "evidence": "官方招商與評選公告載明名額、資格、費用包含／不含及兩階段報名日期。此為縣府統籌花蓮館的參展名額，不是對廠商核發的補助金；第一階段已截止。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-15", "note": "2026-09-01為第一階段意願調查截止日；報名費1萬元。第二階段日期公告頁未載明。", "level_group": "地方", "region": "花蓮縣", "deadline_iso": "2026-09-01", "state_hint": "unknown"}, {"id": "MINUS-1208-16", "name": "115年度高雄市政府青年局補助青創事業參展實施計畫", "year": "", "agency": "高雄市政府青年局", "level": "地方／高雄市", "type": "未知", "industries": [], "applicant": "", "scope": "高雄市登記之青創事業參加國內或國外展覽；海外適用亞洲及亞洲以外地區。", "eligibility": "公司或商業須設立登記於高雄市且於民國107年1月5日以後設立，資本額（股份有限公司以實收資本額計）不超過新臺幣1,000萬元；負責人須設籍高雄市、為18至45歲中華民國國民，曾參加至少10小時創業輔導課程或講座，並已完成展覽報名。同一代表人或負責人所營事業（含以前年度）最多補助2次，累計上限10萬元。", "amount": "海外亞洲展最高6萬元；亞洲以外最高9萬元；智慧城市或淨零碳排相關展覽最高補助額提高1萬元。各補助項目以補助經費50%為上限；每案總額不得超過相應區域上限。", "expenses": "參展報名費、場地租金（含策展方場地布置費）、參展工作人員交通及住宿費。國外交通限飛機經濟艙；交通及住宿每案各以3人為上限，住宿每人每日不超過1,000元，最多核計參展天數加1天。", "open": "", "deadline": "未知", "period": "自公告日起至經費用罄；須於展覽開始14日前申請（公告當月之案件得於7日前申請）。計畫公告參展期間至民國116年1月15日止。", "status": "已查核／經費用罄為止", "official_url": "https://youth.kcg.gov.tw/Resource_Content.aspx?n=38&s=12378&sms=10161", "evidence": "查閱青年局「找補助」官方資源頁及公告。頁面直接列明設立日期、年齡、資本額、補助類別與上限、50%比例、可核費用、申請時限及聯絡窗口；頁面無經費餘額更新資訊。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-16", "note": "須於展覽開始14日前申請（公告當月申請者為7日前）。適用展期至2027-01-15。", "level_group": "地方", "region": "高雄市", "deadline_iso": null, "state_hint": "unknown"}, {"id": "MINUS-1208-17", "name": "基隆市地方創生團隊獎勵支持計畫", "year": "", "agency": "基隆市政府產業發展處青年事務科", "level": "地方／基隆市", "type": "未知", "industries": [], "applicant": "", "scope": "基隆市；適用經基隆市地方創生團隊徵選補助計畫核定補助的團隊，或經國家發展委員會地方創生工作會議通過核定補助的本市地方創生團隊。", "eligibility": "須屬上述受核定補助之基隆市地方創生團隊，非一般企業普遍適用。", "amount": "每一受核定補助計畫團隊最高新臺幣5萬元；依核定計畫認列，且受年度經費用罄限制。未載補助比例。", "expenses": "計畫明列可申請參加國內外展售、展覽或競賽等相關費用，可多場次申請；公告舉例為報名費、國內其他縣市交通及住宿。海外展會其他支出（如國際差旅、展位租金、裝潢）未公開/待確認，不應視為已明列補助。", "open": "", "deadline": "未知", "period": "自各年度核定受補助日起至次年度11月30日止；以申請當年度憑證為有效。案件按送達順序辦理，經費用罄即停止受理。", "status": "已查核／經費用罄為止", "official_url": "https://www.klcg.gov.tw/tw/klcg1/3170-317684.html", "evidence": "已開啟基隆市政府計畫頁，核實適用對象、每案上限、海外展售/展覽/競賽費用、申請期限與經費用罄規則。公告只舉例列出報名費及國內交通住宿，未確認國際差旅、展位租金或裝潢可核銷。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-17", "note": "Manus 2026-12-08 研究；計畫公告有效；個別團隊可依核定日及當年度經費餘額申請。剩餘經費及個別團隊是否符合資格待確認。", "level_group": "地方", "region": "基隆市", "deadline_iso": null, "state_hint": "unknown"}, {"id": "MINUS-1208-18", "name": "臺中市競爭型創業獎勵補助作業要點（僅限進駐本市摘星計畫青創基地青年申請）", "year": "", "agency": "臺中市政府勞工局（臺中市青年一站式創業入口網公告；摘星計畫專案辦公室受理）", "level": "地方／臺中市", "type": "未知", "industries": [], "applicant": "", "scope": "海外國際競賽或展覽報名費；臺中市摘星青年、築夢臺中創業基地進駐暨空間變更計畫之青年。參展國家數至少3國。", "eligibility": "僅限臺中市摘星計畫青創基地進駐青年；非一般臺中企業或新創公司皆可申請。須為國外機構辦理之海外國際競賽或展覽，且參賽/參展國家數至少3國。", "amount": "最高補助報名費50%；每案上限新臺幣5萬元，每年度上限新臺幣10萬元。", "expenses": "海外國際競賽或展覽報名費；公告未列展位租金、裝潢或差旅費為此項補助內容。", "open": "", "deadline": "未知", "period": "頁面載明補助經費用罄即停止申請；個別項目申請依作業要點第五點程序，具體年度受理期限未公開/待確認。", "status": "待查核／Manus初查：待確認", "official_url": "https://www.tcdream.taichung.gov.tw/1209421/1209432/1524517/3201919", "evidence": "已開啟臺中市官方計畫頁，明列海外參展報名費、三國以上、50%及額度上限、經費用罄停止申請。頁面更新日為2026-11-04。", "last_checked": "2026-12-08", "review": "待查核", "source_id": "SRC-MINUS-1208-18", "note": "Manus 2026-12-08 研究；官方頁面及115版申請表持續公開；依頁面規定經費用罄即停止，當日是否尚有餘額未公開/待確認。", "level_group": "地方", "region": "臺中市", "deadline_iso": null, "state_hint": "unknown"}, {"id": "MINUS-1208-21", "name": "115年度高雄市政府經濟發展局協助高雄受美國關稅影響業者拓展國際多元通路計畫", "year": "", "agency": "高雄市政府經濟發展局（執行單位：財團法人金屬工業研究發展中心）", "level": "地方／高雄市", "type": "未知", "industries": [], "applicant": "", "scope": "海外國際實體展會；申請單位須在高雄市登記設立。", "eligibility": "個別參展限於高雄市登記設立且非銀行拒絕往來戶、前一年度淨值為正之公司；工商團體組團限依相關法令登記於高雄市之工商團體，組團至少5家已於高雄市登記且為其會員之廠商。展覽須有至少10%國外直接參展廠商或參展者來自至少6個國家，且須租用實體攤位。", "amount": "個別參展最高新臺幣17萬元；工商團體組團最高200萬元，依攤位數核定。政府補助總額不得超過參展計畫總經費50%；同一單位每年以補助2場為原則。", "expenses": "海外實體展覽之參展攤位租金及裝潢費；不是差旅費補助。", "open": "", "deadline": "未知", "period": "公告受理至民國115年10月31日；原則上須於展覽日前14個工作天送件。", "status": "待查核／Manus初查：已截止", "official_url": "https://edbkcg.kcg.gov.tw/News_Content.aspx?n=9A7F03ABA05E4DEF&sms=BE8A73D3A0435784&s=0F1B3BA9648B1B4D", "evidence": "查閱經發局公告頁及所附正式計畫PDF；PDF載明受理期限、對象、展覽條件、攤位及裝潢補助上限、50%經費上限、申請程序與承辦聯絡方式。經發局官方公告頁本身只有標題與附件，計畫細節據附件核實。", "last_checked": "2026-12-14", "review": "待查核", "source_id": "SRC-MINUS-1208-21", "note": "公告頁未載金額與申請期間（需看附件），尚未完成核對。", "level_group": "地方", "region": "高雄市", "deadline_iso": null, "state_hint": "closed"}, {"id": "MINUS-1208-22", "name": "115年度青創事業參展補助計畫", "year": "", "agency": "雲林縣政府（青年創業補助金專案；承辦國立雲林科技大學環境教育與青年創生研究中心）", "level": "地方／雲林縣", "type": "未知", "industries": [], "applicant": "", "scope": "雲林縣；適用對象以計畫公告資格條件為準。", "eligibility": "公告對申請事業體資格有規定，但官網頁面動態內容未能完整呈現；詳細條文未公開/待確認，應以公告附件或承辦窗口確認。", "amount": "國外展覽：亞洲最高新臺幣7萬元；亞洲以外最高10萬元。國內展覽最高2萬元。補助比例未公開/待確認。", "expenses": "參展補助；可確認為海外展覽參展費用，細項及核銷上限未公開/待確認。", "open": "", "deadline": "未知", "period": "受理自公告日起至2026-11-30或經費用罄；申請事業體須於展覽開始至少30日前提出。", "status": "待查核／Manus初查：已截止", "official_url": "https://yun-young.yunlin.gov.tw/news/new?id=87", "evidence": "官方計畫公告的搜尋索引明載補助上限、受理期間及展前30日送件；已直接開啟公告頁，但其公告主文與附件由動態前端呈現，fetch僅回傳模板，故未能從頁面逐條確認申請資格及支用細項。以「未公開/待確認」標示，並未把最高額解讀為補助比例。", "last_checked": "2026-12-08", "review": "待查核", "source_id": "SRC-MINUS-1208-22", "note": "Manus 2026-12-08 研究；已截止（公告受理期間於2026-11-30截止；若先前經費用罄亦可能提前截止）。截至查核日未查得該計畫延長或新一期公告。", "level_group": "地方", "region": "雲林縣", "deadline_iso": null, "state_hint": "closed"}, {"id": "MINUS-1208-23", "name": "公告自即日起受理115年上半年補助公協會海外參展建置「臺灣館」及辦理展覽加值活動之申請", "year": "", "agency": "經濟部國際貿易署", "level": "中央", "type": "未知", "industries": [], "applicant": "", "scope": "全國性，宜蘭縣符合資格之公協會可依公告申請；企業個別申請不適用。", "eligibility": "臺灣區級工業、輸出業同業公會、省（市）、縣（市）級進出口商業同業公會；或其他辦理貿易相關業務之非營利社團法人、財團法人及社會團體。新申請單位另須設立登記至少3年、會員具出進口實績等，公協會須正常運作。", "amount": "本公告頁及申請公告所列資訊未公開具體金額／比例；待確認附件作業原則及個案核定。", "expenses": "補助公協會赴海外展覽建置臺灣館；已申請建置臺灣館者得申請展覽相關論壇、記者會、買主交流等加值活動。", "open": "", "deadline": "未知", "period": "受理至民國115年3月16日止；展覽須於民國115年4月1日至6月30日舉行。", "status": "待查核／Manus初查：已截止", "official_url": "https://www.trade.gov.tw/Pages/Detail.aspx?nodeID=39&pid=811650", "evidence": "已開啟國貿署正式公告，公告明載申請截止、適用展期、申請組織資格及臺灣館／加值活動內容；公告要求金額與補助項目細節參照附件作業原則，頁面正文未列金額，故不推估。", "last_checked": "2026-12-08", "review": "待查核", "source_id": "SRC-MINUS-1208-23", "note": "Manus 2026-12-08 研究；已截止且適用展期已結束；116年度另有公協會國際展覽計畫公告，未見相同標題臺灣館專案的新梯次公告。", "level_group": "中央", "region": "全國", "deadline_iso": null, "state_hint": "closed"}, {"id": "MINUS-1208-24", "name": "經濟部115年下半年補助公協會海外參展建置臺灣館及辦理展覽加值活動", "year": "", "agency": "經濟部（經濟部國際貿易署承辦）", "level": "中央", "type": "未知", "industries": [], "applicant": "", "scope": "全國性；涵蓋各縣市符合計畫資格的申請者。企業是否可直接申請或須透過公協會，請以「適用對象」及官方須知為準。", "eligibility": "申請主體為符合該年度申請須知資格之公協會，而非個別企業。金門縣企業可否透過入選公協會參展及名額分配，須向主辦公協會確認。", "amount": "補助額度及比例依公告附件申請須知；本次官方公告本文未載具體額度，未公開/待確認。", "expenses": "公協會海外參展建置臺灣館及辦理展覽加值活動；詳細可補助項目、額度與申請門檻依附件申請須知。", "open": "", "deadline": "2026-06-03", "period": "受理至民國115年6月3日止；為115年下半年方案。", "status": "已查核／申請截止", "official_url": "https://www.trade.gov.tw/Pages/Detail.aspx?nodeID=39&pid=814937", "evidence": "已開啟經濟部官方公告頁，列明115年5月4日公告、補助目的及受理至115年6月3日。官方申請須知附件連結：https://www.trade.gov.tw/App_Ashx/File.ashx?FileID=D78B3DE68B1AD094。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-24", "note": "Manus 2026-12-08 研究；已截止；本次為115年下半年海外臺灣館專案，未見公告仍可申請的名額或後續加開狀態。", "level_group": "中央", "region": "全國", "deadline_iso": "2026-06-03", "state_hint": "closed"}, {"id": "MINUS-1208-26", "name": "2026年東京國際食品展－屏東館參展廠商招募", "year": "", "agency": "屏東縣政府（指導單位）；屏東縣工商發展投資策進會（主辦及聯絡單位）", "level": "地方／屏東縣", "type": "未知", "industries": [], "applicant": "", "scope": "日本東京；限屏東縣食品製造業公司（或工廠設立於屏東縣）及設籍屏東縣之農民團體、合作社場等；產品須為臺灣產製。", "eligibility": "縣內農、漁、畜初級農產品及加工品業者優先；公告列明外銷實績、相關認證、參展紀錄及日本進口規定等評選條件，攤位有限並採甄選。", "amount": "屏東縣政府原則暫定補助參展廠商攤位費50%；一般攤位費每7.5平方公尺新臺幣20萬元，9平方公尺加2萬元、轉角加1.5萬元，另收保證金2萬元。不得據此推定個別錄取廠商實際補助額。", "expenses": "攤位費部分補助及基本配備、電力；增租設備、展品運輸、代表食宿機票交通、翻譯、樣品處理等由廠商自付。", "open": "", "deadline": "2025-09-10", "period": "展期為2026-03-10至2026-03-13；報名截止日為2025-09-10或額滿提前截止，均已結束。", "status": "已查核／申請截止", "official_url": "https://idipc.pthg.gov.tw/ap/news.aspx?ID=72EE0B682AB46493", "evidence": "已開啟屏東縣工商發展投資策進會官方報名公告，內容載有展期、申請對象、報名截止日、攤位費及縣府原則補助比例、廠商自付項目和聯絡窗口。公告為2025年發布，報名及展期已過。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-26", "note": "Manus 2026-12-08 研究；官方招募公告已發布；報名截止且展覽已結束，屬近期已結案項目，非目前可申請名額。查核時未確認到屏東縣2027年海外展會館新招募公告。", "level_group": "地方", "region": "屏東縣", "deadline_iso": "2025-09-10", "state_hint": "closed"}, {"id": "MINUS-1208-27", "name": "嘉義縣組團參加「2027年東京國際食品展－臺灣館」", "year": "", "agency": "嘉義縣政府農業處（縣府組團；展覽由外貿協會主辦）", "level": "地方／嘉義縣", "type": "未知", "industries": [], "applicant": "", "scope": "日本東京；適用嘉義縣", "eligibility": "官方公告邀請具外銷潛力之嘉義縣農產業者、農民團體及食品加工業者報名；更詳細資格以縣府報名表/作業規範為準。", "amount": "未公開/待確認（官方可取得頁面未能確認縣府補助比例、參展費及費用分攤）", "expenses": "參加2027東京國際食品展FOODEX JAPAN 2027之嘉義縣組團臺灣館展出；攤位、裝潢、差旅等是否由縣府補助及範圍未公開/待確認。", "open": "", "deadline": "未知", "period": "展期為2027年3月9日至12日。公開報名曾公告即日起至2026年8月20日止；截至查核日已截止。", "status": "待查核／Manus初查：已截止", "official_url": "https://lutsau.cyhg.gov.tw/News_Content.aspx?n=163&s=1321950", "evidence": "嘉義縣公所官方公告頁標示縣府組團及徵詢對象；嘉義縣政府報名表官方附件確認展名、日期及主辦為縣府農業處；官方規範附件搜尋可見外貿協會聯絡電話。公所頁及PDF於此次擷取未能完整讀取，費用與縣府窗口資訊未臆測。", "last_checked": "2026-12-08", "review": "待查核", "source_id": "SRC-MINUS-1208-27", "note": "Manus 2026-12-08 研究；已公告，報名截止；未確認仍有名額。", "level_group": "地方", "region": "嘉義縣", "deadline_iso": null, "state_hint": "closed"}, {"id": "MINUS-1208-28", "name": "2026新北青年文創團隊海外參展計畫", "year": "", "agency": "新北市政府青年局", "level": "地方／新北市", "type": "未知", "industries": [], "applicant": "", "scope": "韓國首爾、泰國清邁；計畫並含歷年遴選品牌赴馬來西亞吉隆坡參展。", "eligibility": "18至40歲青年，須設籍、就業、就學或居住於新北市，或公司登記於新北市；計畫對象為青年文創團隊。", "amount": "符合資格團隊之展位費全額補助；其他金額未公開/待確認。", "expenses": "海外展位費全額補助，並提供專家輔導、市場對接、展位設計及定價指導、展場口譯與在地展售機制說明；差旅及其他費用未公開/待確認。", "open": "", "deadline": "2026-07-26", "period": "徵件115年4月21日至7月26日；參展期包括清邁12月5日至13日或韓國冬季首爾插畫展12月24日至27日。", "status": "已查核／申請截止", "official_url": "https://www.youth.ntpc.gov.tw/youth/ch/app/news/view?module=headnews&id=104&serno=71258988-a0f3-4b99-a5ca-075e3603c17d", "evidence": "已開啟青年局官方公告，明列申請資格、報名起訖、海外展覽地點日期與展位費全額補助。公告更新日期為115年12月8日。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-28", "note": "Manus 2026-12-08 研究；徵件已截止；官方公告所述入選團隊參展行程尚在執行期。", "level_group": "地方", "region": "新北市", "deadline_iso": "2026-07-26", "state_hint": "closed"}, {"id": "MINUS-1208-31", "name": "116年品牌臺東產業行銷補助方案", "year": "", "agency": "臺東縣政府財政及經濟發展處（臺東縣一站式產業輔導網公告）", "level": "地方／臺東縣", "type": "未知", "industries": [], "applicant": "", "scope": "申請單位須於臺東縣完成登記或依法立案；補助活動限臺東縣以外地區之展覽（售）及國際競賽，公告未將境外與境內縣外地區分開敘明。", "eligibility": "依法立案之臺東縣法人、學研機構、工商團體及民間團體，或於臺東縣完成登記之公司、商業（不含所在地登記於本縣之外國公司）。同一項目已獲其他政府機關補助不得重複申請。", "amount": "公告載明國內展覽（售）最高新臺幣4萬元、國際競賽最高12萬元；境外展覽可用額度及補助比例未公開/待確認，不應套用國內展覽額度。", "expenses": "縣外展覽（售）可核銷場地租金、場地布置（裝潢）費及國外運輸費（含關稅）；國際競賽另含報名費。差旅費未列。", "open": "", "deadline": "2026-10-31", "period": "申請期間：民國115年10月1日至10月31日（以送達為準）；活動期間：民國116年1月1日至11月30日。", "status": "已查核／申請截止", "official_url": "https://bdsone.taitung.gov.tw/article.html?id=387", "evidence": "已開啟臺東縣一站式產業輔導網官方公告。公告明列縣外展覽（售），但未將海外展覽補助上限另行說明；只按公告字面收錄，境外展會補助額度與資格細節待主管機關確認。", "last_checked": "2026-12-14", "review": "已查核", "source_id": "SRC-MINUS-1208-31", "note": "Manus 2026-12-08 研究；已截止；查核日（2026-12-08）官方公告未見延長或重新受理資訊。", "level_group": "地方", "region": "臺東縣", "deadline_iso": "2026-10-31", "state_hint": "closed"}, {"id": "MINUS-1208-33", "name": "115年度新竹縣政府補助廠商參與工商展覽計畫", "year": "", "agency": "新竹縣政府產業發展處（經貿事務科）", "level": "地方／新竹縣", "type": "未知", "industries": [], "applicant": "", "scope": "新竹縣；補助計畫所稱縣內廠商。", "eligibility": "以登記於新竹縣之商號或公司為主，不含分公司及外國公司；展覽須符合公告所列實體國際工商展覽條件。其餘細節依計畫及作業要點，未公開/待確認。", "amount": "海外展覽每一展覽每一攤位（至少9平方公尺）最高新臺幣4萬元；每一展覽至多補助一攤。公告未載補助比例，未公開/待確認。", "expenses": "場地租金及場地佈置費；差旅未列為補助項目。", "open": "", "deadline": "未知", "period": "第一次受理至2026-03-31；其後修正公告開放第二次申請，自2026-06-10公告日起至2026-10-30止。", "status": "待查核／Manus初查：已截止", "official_url": "https://iedd.hsinchu.gov.tw/News_Content.aspx?n=105&s=311368", "evidence": "新竹縣政府2026-02-11公告列出資格、每攤金額、可補助費用及3月31日截止日；產發處2026-06-10修正公告列出第二次申請至10月30日，並說明展覽定義修正。查核時第二次申請期限已過。", "last_checked": "2026-12-08", "review": "待查核", "source_id": "SRC-MINUS-1208-33", "note": "Manus 2026-12-08 研究；已截止。修正公告擴大補助適用範圍，將國外工商展覽修正為國際工商展覽。", "level_group": "地方", "region": "新竹縣", "deadline_iso": null, "state_hint": "closed"}, {"id": "MINUS-1208-34", "name": "文化部115年至116年「文化黑潮之中壯世代藝術家國際展覽補助」", "year": "", "agency": "文化部；金門縣文化局為公告轉知單位", "level": "中央", "type": "未知", "industries": [], "applicant": "", "scope": "全臺適用，金門籍或在金門登記符合條件者可依文化部規定申請；支持臺灣藝術家赴國內外專業展覽空間展出或參加藝術節。", "eligibility": "40至70歲（含）之臺灣視覺藝術創作者及策展人個人；或經政府許可登記/立案且符合要點的國內美術類博物館、專業藝文展覽空間法人/團體、大專校院；藝術家或策展人設立之商號（含工作室）亦可能符合要點。此為藝術展覽補助，不是一般商品或企業商展補助。", "amount": "每案補助上限新臺幣3,000萬元為原則；實際核定視審查及預算而定，文化部得酌減或停止補助。", "expenses": "機票（含機場稅）、住宿、交通（不含日支費）、展覽研究、展覽製作、創作材料、作品運輸、保險、場地租金、策展、印刷、行銷、宣傳、翻譯等展覽相關部分經常性支出；不含常態專職人員薪資、行政管理費及設備資本支出。", "open": "", "deadline": "未知", "period": "金門縣文化局轉知公告所載本次線上申請期間為民國115年7月1日至7月31日；計畫執行期間依核定內容，跨年度計畫須於116年12月10日前完成。", "status": "待查核／Manus初查：已截止", "official_url": "https://cabkc.kinmen.gov.tw/information?uid=88&pid=7771", "evidence": "已開啟金門縣文化局官方轉知頁及所附文化部補助要點。要點規定個人/團體資格、海外展覽支出項目及每案原則上限額；金門縣文化局頁面公布本次申請期間。僅列與海外展覽明確相關的文化藝術補助，不作一般企業商展補助解讀。", "last_checked": "2026-12-08", "review": "待查核", "source_id": "SRC-MINUS-1208-34", "note": "Manus 2026-12-08 研究；本次申請期已截止；要點規定申請期間由文化部另行公告，後續年度或新梯次待文化部公告。", "level_group": "中央", "region": "全國", "deadline_iso": null, "state_hint": "closed"}, {"id": "CENTRAL-TRADE-BUYERDIRECT-2027", "name": "買主直達：協助廠商洽邀買主來臺洽談及採購（開拓海外多元市場）", "year": "2026-2027", "agency": "經濟部國際貿易署／外貿協會", "level": "中央", "type": "直接補助／買主邀請", "industries": ["跨產業"], "applicant": "受美國關稅影響、具出進口實績之中小企業", "scope": "洽邀海外買主來臺洽談與採購（不限美國買主）", "eligibility": "已辦出進口廠商登記；申請日前3年內具出進口實績（1年有即可）；出口產品須臺灣產製；受美國關稅直接或間接影響，詳依申請須知", "amount": "每家中小企業合計上限20萬元", "expenses": "買主來回機票及在臺住宿費", "open": "公告日起", "deadline": "2027-09-15", "period": "至2027-09-15或經費用罄", "status": "已查核／申請中", "official_url": "https://buyerdirect.taitra.org.tw/", "evidence": "外貿協會懶人包與申請須知：上限20萬元，受理至116/9/15或經費用罄", "last_checked": "2026-12-16", "review": "已查核", "source_id": "SRC-TRADE-06", "note": "最遲116-11-15前完成核銷。彙整網站另載「須於買主抵臺2個月前申請」，尚未對官方須知核對", "level_group": "中央", "region": "全國", "deadline_iso": "2027-09-15"}];
 const META = {"source_count": 70, "last_run": "2026-12-16T12:46:08+08:00"};
@@ -281,6 +2581,31 @@ $("modal").addEventListener("click", e => { if(e.target.id === "modal" || e.targ
 document.addEventListener("keydown", e => { if(e.key === "Escape") $("modal").classList.remove("on"); });
 ["q","level","region","type","industry","state","showClosed"].forEach(id => $(id).addEventListener("input", render));
 
+// 按 LINE 按鈕：把表單勾的地區、產業、關鍵字帶過去。手機直接填進 LINE；電腦版 LINE 不支援，改成自動複製＋QR code
+function lineText(){
+  const f = $("subform");
+  const pick = [...f.querySelectorAll("input[name=region]:checked, input[name=industry]:checked")].map(x => x.value);
+  if(f.keywords.value.trim()) pick.push(f.keywords.value.trim().slice(0,30));
+  return "訂閱補助：" + (pick.join("、") || "全部");
+}
+function copyText(t){
+  const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+  document.body.appendChild(a); a.select(); let ok = false; try{ ok = document.execCommand("copy"); }catch(e){} a.remove(); return ok;
+}
+document.querySelector("a.line").addEventListener("click", e => {
+  const t = lineText(), url = "https://line.me/R/oaMessage/%40387dfrbm/?" + encodeURIComponent(t);
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){ e.currentTarget.href = url; return; }
+  e.preventDefault();
+  const ok = copyText(t), box = $("linepc");
+  const q = qrcode(0, "L"); q.addData(url); q.make();
+  box.innerHTML = `<b>${ok ? "✓ 已幫你複製好了" : "請複製下面這行"}</b>
+    <div class="lt">${esc(t)}</div>
+    <div>打開電腦上的 LINE →「海外拓銷補助雷達」聊天室 → 貼上（Ctrl+V，Mac 用 ⌘+V）→ 按傳送。</div>
+    <div class="or">或用手機掃 QR code，上面這行會自動填好，按傳送就可以了。</div>
+    ${q.createSvgTag({cellSize:4, margin:12, scalable:true})}
+    <div class="or">還不是好友？<a href="https://line.me/R/ti/p/@387dfrbm" target="_blank" rel="noopener">先加好友</a></div>`;
+  box.hidden = false;
+});
 const SUB_URL = "https://script.google.com/macros/s/AKfycbx0O9GShJiGGHbpPHIjWYylAet9iSKXNXjv3R_j3CkA-fr1wwDEi8ioxpChmVqXT8g_fw/exec";
 function chips(id, name, vals){ $(id).innerHTML = vals.map(v => `<label><input type="checkbox" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join(""); }
 chips("c_region","region",[...new Set(PROGRAMS.map(p=>p.region).filter(r=>r&&r!=="全國"&&r!=="22縣市"))].sort());
