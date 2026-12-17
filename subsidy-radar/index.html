@@ -2554,10 +2554,14 @@ function shortDeadline(p){
 }
 let CUR = [];
 const SHOWS = [["AI EXPO KOREA 韓國 AI 展","aiexpokorea"],["AI Asia 亞洲 AI 展（泰國）","ai-asia"],["Cybersec Asia 亞洲資安展（泰國）","cybersec-asia"],["IFS 韓國國際連鎖加盟展","ifs-spring"]];
+function showLink([n,slug]){
+  const top = slug === "aiexpokorea";
+  return `<a href="https://sunriseexpo.com/event/${slug}/" target="_blank" rel="noopener"${top ? ' style="border:2px solid #e8590c"' : ""}><div>${top ? '<small style="display:block;color:#e8590c">★ 強烈推薦</small>' : ""}${n}</div><span>→</span></a>`;
+}
 function showList(p){
   // 限定食品／農產的方案不推薦目前這幾個展
   if(/食品|農/.test(p.name)) return "";
-  return `<div class="shows"><b>可以考慮哪些展？</b>${SHOWS.map(([n,slug]) => `<a href="https://sunriseexpo.com/event/${slug}/" target="_blank" rel="noopener">${n}<span>→</span></a>`).join("")}<small>展覽是否符合本補助資格，請以官方公告為準。</small></div>`;
+  return `<div class="shows"><b>可以考慮哪些展？</b>${SHOWS.map(showLink).join("")}<small>展覽是否符合本補助資格，請以官方公告為準。</small></div>`;
 }
 // 訂閱當下推薦展覽：回傳追蹤條件與展覽清單
 function picked(){
@@ -2565,10 +2569,10 @@ function picked(){
   return {region:pick("region"), industry:pick("industry"), kw:f.keywords.value.trim()};
 }
 function recoList(c){
-  // 只勾食品／農業時，只推薦加盟展
+  // 只勾食品／農業時，推薦 AI EXPO KOREA 與加盟展
   const food = c.industry.length && c.industry.every(i => /食品|農/.test(i));
-  const list = food ? SHOWS.filter(s => s[1] === "ifs-spring") : SHOWS;
-  return `<div class="shows"><b>推薦您看看這些展覽</b>${list.map(([n,slug]) => `<a href="https://sunriseexpo.com/event/${slug}/" target="_blank" rel="noopener">${n}<span>→</span></a>`).join("")}<small>展覽是否符合補助資格，請以官方公告為準。</small></div>`;
+  const list = food ? SHOWS.filter(s => s[1] === "aiexpokorea" || s[1] === "ifs-spring") : SHOWS;
+  return `<div class="shows"><b>推薦您看看這些展覽</b>${list.map(showLink).join("")}<small>展覽是否符合補助資格，請以官方公告為準。</small></div>`;
 }
 function recoPopup(c, title, note){
   const cond = [c.region.join("、") || "全部地區", c.industry.join("、") || "全部產業", c.kw].filter(Boolean).join("｜");
