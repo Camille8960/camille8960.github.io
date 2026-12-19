@@ -247,7 +247,7 @@ async function explainItem(key,docId){
  const ck=JSON.stringify(ctx);
  const show=t=>modal(head+'<div class="explain-body">'+safe(t).replace(/【([^】]+)】/g,'<b class="explain-h">$1</b>').replace(/\n/g,'<br>')+'</div>'+foot);
  if(explainCache[ck]){show(explainCache[ck]);return}
- modal(head+'<p class="muted">AI 正在整理說明，約 10–20 秒…</p>'+foot);
+ modal(head+'<p class="muted">AI 正在整理說明，約 20–40 秒…</p>'+foot);
  try{const t=await LabAI.explain(ctx);explainCache[ck]=t;show(t)}catch(e){modal(head+'<div class="notice">'+safe(e.message||'說明失敗，請稍後再試')+'</div>'+foot)}
 }
 
