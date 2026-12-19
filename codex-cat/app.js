@@ -57,7 +57,7 @@ function sprite(key,s){return `<div class="cat-sprite ${s}" data-key="${key}" da
 function metricCard(k,rowsOv){const m=registry()[k],o=measurements(k),rows=rowsOv||o.data,st=mood(k,rows),rg=rangeState(k,rows),sm=(st==='better'&&rg&&rg.s!=='ok')?'neutral':st,vals=rows.map(r=>Number(r.value));let coords=[];
  if(rows.length){let mn=Math.min(...vals,...(m.lo===null||m.lo===undefined?[]:[m.lo])),mx=Math.max(...vals,...(m.hi===null||m.hi===undefined?[]:[m.hi])),span=Math.max(1,mx-mn);coords=rows.map((r,i)=>({x:rows.length===1?210:51+i*320/(rows.length-1),y:166-(+r.value-mn)/(span)*58}));}
  let pts=coords.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="white" stroke="#a78277" stroke-width="2"/><text x="${p.x}" y="${Math.max(11,p.y-11)}" text-anchor="middle" font-size="12" font-weight="700" fill="#725f55">${safe(rows[i].value)}</text><text x="${p.x}" y="205" text-anchor="middle" font-size="11" fill="#a38f84">${safe(rows[i].date.slice(5).replace('-','/'))}</text>`).join('');let path=coords.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');
- return `<section class="card" data-chart="${safe(k)}" data-points="${coords.map(p=>p.x+','+p.y).join(';')}"><div class="flex"><div class="metric-name">${safe(LabCore.zhName(m.name))} <span>${safe(k.split('@@')[0])}</span></div><span class="status ${st}">${rows.length<2?(st==='better'?'在參考範圍內':st==='worse'?'超出參考範圍':'待觀察'):st==='better'?'朝參考範圍改善':st==='worse'?'變化需留意':'持平／待觀察'}</span></div><div class="muted">參考範圍 ${m.lo??'—'}–${m.hi??'—'} ${safe(m.unit||'')}（以原始報告為準）</div><div class="flex"><div class="amount${rg&&rg.s!=='ok'?' bad':''}">${rows.length?safe((rows.at(-1).cap||'')+rows.at(-1).value):'—'} <small>${safe(m.unit||'')}</small></div><div class="amount-side"><span class="muted">${rows.length?(rows.at(-1).sourceDoc?'已確認報告':'手動輸入'):'尚無檢驗數據'}</span></div></div><div class="chart-container"><svg class="plot-svg" viewBox="0 0 420 224" aria-label="${safe(m.name)}歷次趨勢"><rect x="25" y="118" width="370" height="48" rx="6" fill="#dfeee6"/><path d="M25 166H395" stroke="#d4e5df"/><path d="${path}" stroke="${st==='worse'?'#c98a79':'#89a48f'}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${pts}</svg>${rows.length>=2?sprite(k,sm):''}</div><div class="card-controls"><span class="muted">${rows.length} 筆紀錄</span><div class="buttons">${rowsOv?'':`<button class="btn soft small" data-action="newmetric" data-key="${safe(k)}">＋ 數值</button>`}${st==='worse'&&rows.length>=2?`<button class="btn outline small" data-action="seat" data-key="${safe(k)}">看捂眼姿勢</button>`:''}${rows.length>=2?`<button class="btn small" data-action="replay" data-key="${safe(k)}">↻ 重播</button>`:''}</div></div></section>`;
+ return `<section class="card" data-chart="${safe(k)}" data-points="${coords.map(p=>p.x+','+p.y).join(';')}"><div class="flex"><div class="metric-name">${safe(LabCore.zhName(m.name))} <span>${safe(k.split('@@')[0])}</span></div><span class="status ${st}">${rows.length<2?(st==='better'?'在參考範圍內':st==='worse'?'超出參考範圍':'待觀察'):st==='better'?'朝參考範圍改善':st==='worse'?'變化需留意':'持平／待觀察'}</span></div><div class="muted">參考範圍 ${m.lo??'—'}–${m.hi??'—'} ${safe(m.unit||'')}（以原始報告為準）</div><div class="flex"><div class="amount${rg&&rg.s!=='ok'?' bad':''}">${rows.length?safe((rows.at(-1).cap||'')+rows.at(-1).value):'—'} <small>${safe(m.unit||'')}</small></div><div class="amount-side"><span class="muted">${rows.length?(rows.at(-1).sourceDoc?'已確認報告':'手動輸入'):'尚無檢驗數據'}</span></div></div><div class="chart-container"><svg class="plot-svg" viewBox="0 0 420 224" aria-label="${safe(m.name)}歷次趨勢"><rect x="25" y="118" width="370" height="48" rx="6" fill="#dfeee6"/><path d="M25 166H395" stroke="#d4e5df"/><path d="${path}" stroke="${st==='worse'?'#c98a79':'#89a48f'}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${pts}</svg></div><div class="card-controls"><span class="muted">${rows.length} 筆紀錄</span><div class="buttons">${rowsOv?'':`<button class="btn soft small" data-action="newmetric" data-key="${safe(k)}">＋ 數值</button>`}</div></div></section>`;
 }
 function reportsOf(c){return DB.reports.filter(x=>x.cat===c).slice().sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)))}
 function wInfo(cid){const rs=reportsOf(cid),r=rs.find(x=>x.id===viewRep&&x.cat===cid)||rs[0];if(!r)return{};const hasW=x=>x.weight!=null&&x.weight!==''&&isFinite(+x.weight);const prev=rs.find(x=>x!==r&&x.date<r.date&&hasW(x));return{r,cur:hasW(r)?{d:r.date,w:+r.weight}:null,prev:prev?{d:prev.date,w:+prev.weight}:null}}
@@ -88,7 +88,7 @@ function reportView(){
  const catOf=it=>reg[it.x.key]?.category||LabCore.category(it.x.testName||it.x.key),nameOf=it=>LabCore.zhName(reg[it.x.key]?.name||it.x.testName||it.x.key.split('@@')[0]);
  items.sort((a,b)=>catOf(a).localeCompare(catOf(b),'zh-Hant')||nameOf(a).localeCompare(nameOf(b),'zh-Hant'));
  const bad=items.filter(i=>isBad(i.j)),ok=items.filter(i=>i.j.s==='ok'&&!i.j.g),gen=items.filter(i=>i.j.g&&i.j.s),na=items.filter(i=>!i.j.s);
- const irow=it=>{const {x,j}=it,m=reg[x.key]||{},b=isBad(j);return `<div class="rrow"><div class="rtop"><div class="rname"><b>${safe(nameOf(it))}</b><small>${safe(x.key.split('@@')[0])}・${safe(catOf(it))}</small></div><div class="rval${b?' bad':''}">${safe((x.cap||'')+x.value)} <small>${safe(x.unit||m.unit||'')}</small>${b?`<span class="arrow">${j.s==='high'?'↑':'↓'}</span>`:j.g?(j.s==='ok'?'':`<span class="arrow gray">${j.s==='high'?'↑':'↓'}</span>`):j.s==='ok'?' <span class="thumb">👍</span>':''}</div></div>${rangeBar(num(x.value),j)}<div class="rref">${j.lo!==null||j.hi!==null?(j.g?'通用參考 ':'參考範圍 ')+(j.lo??'—')+'–'+(j.hi??'—')+(j.g?'（報告沒印，非本報告範圍）':''):'這項報告沒有參考範圍'}</div></div>`};
+ const irow=it=>{const {x,j}=it,m=reg[x.key]||{},b=isBad(j);return `<div class="rrow"><div class="rtop"><div class="rname"><b>${safe(nameOf(it))}</b><small>${safe(x.key.split('@@')[0])}・${safe(catOf(it))}</small><button class="explain-btn" type="button" data-action="explain" data-key="${safe(x.key)}" data-doc="${safe(x.sourceDoc)}">這項是什麼？</button></div><div class="rval${b?' bad':''}">${safe((x.cap||'')+x.value)} <small>${safe(x.unit||m.unit||'')}</small>${b?`<span class="arrow">${j.s==='high'?'↑':'↓'}</span>`:j.g?(j.s==='ok'?'':`<span class="arrow gray">${j.s==='high'?'↑':'↓'}</span>`):j.s==='ok'?' <span class="thumb">👍</span>':''}</div></div>${rangeBar(num(x.value),j)}<div class="rref">${j.lo!==null||j.hi!==null?(j.g?'通用參考 ':'參考範圍 ')+(j.lo??'—')+'–'+(j.hi??'—')+(j.g?'（報告沒印，非本報告範圍）':''):'這項報告沒有參考範圍'}</div></div>`};
  const sec=(t,list,open,cls)=>list.length?`<details class="card rsec ${cls}"${open?' open':''}><summary>${t}（${list.length} 項）</summary>${list.map(irow).join('')}</details>`:'';
  const chips=reps.map(x=>`<button class="chip${x.id===r.id?' on':''}" data-action="pickrep" data-id="${safe(x.id)}">${safe(x.date)}</button>`).join('');
  return `<div class="card rep-head"><div class="flex"><b>選擇檢驗日期</b><button class="btn soft small" data-goto="records">＋ 上傳新報告</button></div><div class="rep-chips">${chips}</div>
@@ -111,7 +111,7 @@ function compareSection(){
  list.sort((a,b)=>(isBad(b.jn)-isBad(a.jn))||(isBad(b.jp)-isBad(a.jp))||nameOf(a.k).localeCompare(nameOf(b.k),'zh-Hant'));
  const md=d=>safe(d.slice(5).replace('-','/')),fmt=r=>safe((r.cap||'')+r.value);
  const row=({k,p,n,jp,jn})=>{const v=verdict(p,n,reg[k]),d=n.value-p.value,dd=Math.abs(d)<1e-9?'':(d>0?'▲ ':'▼ ')+Math.abs(Math.round(d*1000)/1000);
-  return `<div class="cmp-row"><div class="cmp-name"><b>${safe(nameOf(k))}</b><small>${safe(k.split('@@')[0])}・${safe(n.unit||p.unit||'')}</small></div><div class="${isBad(jp)?'bad':''}">${fmt(p)}</div><div class="${isBad(jn)?'bad':''}"><b>${fmt(n)}</b>${dd?`<small class="d ${v.c}">${dd}</small>`:''}</div><div><span class="status ${v.c}">${v.t}</span></div></div>`};
+  return `<div class="cmp-row"><div class="cmp-name"><b>${safe(nameOf(k))}</b><small>${safe(k.split('@@')[0])}・${safe(n.unit||p.unit||'')}</small><button class="explain-btn" type="button" data-action="explain" data-key="${safe(n.key)}" data-doc="${safe(n.sourceDoc)}">這項是什麼？</button></div><div class="${isBad(jp)?'bad':''}">${fmt(p)}</div><div class="${isBad(jn)?'bad':''}"><b>${fmt(n)}</b>${dd?`<small class="d ${v.c}">${dd}</small>`:''}</div><div><span class="status ${v.c}">${v.t}</span></div></div>`};
  const opt=x=>reps.slice().reverse().map(r=>`<option value="${safe(r.id)}"${r.id===x.id?' selected':''}>${safe(r.date)}（${r.testCount||0}項）</option>`).join('');
  const onlyN=[...B.keys()].filter(k=>!A.has(k)).length,onlyO=[...A.keys()].filter(k=>!B.has(k)).length;
  const focus=list.filter(x=>isBad(x.jn)||isBad(x.jp)).slice(0,8);
@@ -119,7 +119,7 @@ function compareSection(){
  +(list.length?`<div class="cmp-head"><div>項目</div><div>${md(old.date)}</div><div>${md(nw.date)}</div><div>變化</div></div>${list.map(row).join('')}`:'<p class="muted">這兩份報告沒有共同項目可以比對。</p>')
  +((onlyN||onlyO)?`<div class="muted" style="margin-top:8px">只在較新報告有 ${onlyN} 項、只在較早報告有 ${onlyO} 項，未列入比較。</div>`:'')
  +'<div class="muted" style="margin-top:6px">判斷只看有沒有更靠近各報告上的參考範圍，不是診斷，請以獸醫說明為準。</div></div>'
- +(focus.length?`<h3 class="sec-title">重點項目動畫（任一份超出範圍）</h3>${focus.map(x=>metricCard(x.k,[x.p,x.n])).join('')}`:(list.length?'<div class="card muted">兩份報告的共同項目都在參考範圍內 👍</div>':''));
+ +(focus.length?`<h3 class="sec-title">重點項目走勢（任一份超出範圍）</h3>${focus.map(x=>metricCard(x.k,[x.p,x.n])).join('')}`:(list.length?'<div class="card muted">兩份報告的共同項目都在參考範圍內 👍</div>':''));
 }
 
 /* ===== 直接輸出 PDF（不靠外部套件：用 canvas 畫頁面，再包成 PDF） ===== */
@@ -193,8 +193,8 @@ function pdfReport(){
 function trendSection(){const all=registry(),keys=Object.keys(all).filter(k=>actualRows(k).length>=2);
  keys.sort((a,b)=>{const x=all[a].category||LabCore.category(a),y=all[b].category||LabCore.category(b);return x.localeCompare(y,'zh-Hant')||a.localeCompare(b)});
  if(!keys.length)return '';
- return `<details class="trend-wrap"><summary class="card"><b>📈 長期走勢動畫</b>（驗過兩次以上的 ${keys.length} 項，點開查看）</summary><div class="flex" style="margin:6px 0"><span class="muted">每項一張，看一段時間的變化</span><button class="btn soft small" data-action="newtest">＋ 新增檢驗項目</button></div>${keys.map(k=>metricCard(k)).join('')}</details>`}
-function home(){const c=pet(),next=DB.events.filter(x=>x.cat===active&&x.date>=today).sort(byDate)[0];return `<div class="flex"><div><div class="page-title">${safe(c.name)}的檢驗報告</div>${petStats(c)}</div><div style="display:grid;gap:6px"><button class="btn small" data-action="pdf">📄 匯出 PDF</button><button class="btn soft small" data-action="newcat">＋ 新增貓咪</button></div></div>${reportView()}${compareSection()}${trendSection()}<div class="card"><div class="flex"><b>下次回診</b><button class="btn soft small" data-goto="calendar">安排回診</button></div><p>${next?`${safe(next.date)} · ${safe(next.title)}`:'目前尚未安排回診'}</p></div><div class="notice">檢驗結果需由獸醫判讀，紅色與動畫只是視覺提示。此版本為本機試用，沒有帳號與雲端備份。瀏覽器資料可能遺失，請勿將它作為唯一病歷保存位置。</div>`}
+ return `<details class="trend-wrap"><summary class="card"><b>長期走勢</b>（驗過兩次以上的 ${keys.length} 項，點開查看）</summary><div class="flex" style="margin:6px 0"><span class="muted">每項一張，看一段時間的變化</span><button class="btn soft small" data-action="newtest">＋ 新增檢驗項目</button></div>${keys.map(k=>metricCard(k)).join('')}</details>`}
+function home(){const c=pet(),next=DB.events.filter(x=>x.cat===active&&x.date>=today).sort(byDate)[0];return `<div class="flex"><div><div class="page-title">${safe(c.name)}的檢驗報告</div>${petStats(c)}</div><div style="display:grid;gap:6px"><button class="btn small" data-action="pdf">📄 匯出 PDF</button><button class="btn soft small" data-action="newcat">＋ 新增貓咪</button></div></div>${reportView()}${compareSection()}${trendSection()}<div class="card"><div class="flex"><b>下次回診</b><button class="btn soft small" data-goto="calendar">安排回診</button></div><p>${next?`${safe(next.date)} · ${safe(next.title)}`:'目前尚未安排回診'}</p></div><div class="notice">檢驗結果需由獸醫判讀，紅色只是視覺提示。此版本為本機試用，沒有帳號與雲端備份。瀏覽器資料可能遺失，請勿將它作為唯一病歷保存位置。</div>`}
 function keyFor(name,unit){const code=LabCore.canonical(name),u=LabCore.unit(unit),built=defs[code];return built&&(!u||LabCore.unit(built.unit)===u)?code:LabCore.identity(name,u)}
 const parseVal=s=>{const m=String(s).trim().match(/^([<>]?)\s*(-?\d+(?:[.,]\d+)?)$/);return m?{cap:m[1],v:Number(m[2].replace(',','.'))}:null};
 function prevOf(key,date){return actualRows(key).filter(x=>x.date<date&&x.sourceDoc!==scanState?.docId).pop()}
@@ -232,6 +232,25 @@ function play(k){const o=prepare(k);if(!o)return;const {sprite,pts,move}=o,s=spr
 function seat(k){const o=prepare(k);if(!o)return;o.move(o.pts.at(-1));o.sprite.className='cat-sprite worse sitting'}
 function modal(html){$('#dialogRoot').innerHTML=`<div class="dialog-backdrop"><div class="dialog">${html}</div></div>`}
 function close(){ $('#dialogRoot').innerHTML='' }
+const explainCache={};
+async function explainItem(key,docId){
+ const reg=registry(),x=DB.metrics.find(m=>m.cat===active&&m.key===key&&m.sourceDoc===docId);if(!x)return;
+ const nm=LabCore.zhName(reg[key]?.name||x.testName||key.split('@@')[0]),en=key.split('@@')[0];
+ const head=`<div class="flex"><strong>${safe(nm.includes(en)?nm:nm+'（'+en+'）')}</strong><button class="dialog-close close">關閉</button></div>`;
+ const foot='<div class="notice">AI 說明只是幫你看懂數字，不是診斷。用藥、飲食或看診決定，請以獸醫判讀為準。</div>';
+ if(LabAI.mode()!=='key'){modal(head+'<p>要看 AI 說明，需要先設定 API 金鑰（和辨識報告用同一組）。</p><button class="btn" data-action="aiset">設定 AI</button>'+foot);return}
+ const j=judge(x,reg),rep=DB.reports.find(r=>r.docId===docId)||{},c=pet();
+ const prev=DB.metrics.filter(m=>m.cat===active&&m.key===key&&m.date<x.date).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const others=DB.metrics.filter(m=>m.cat===active&&m.sourceDoc===docId&&m.key!==key&&isBad(judge(m,reg))).map(m=>{const jj=judge(m,reg);return LabCore.zhName(reg[m.key]?.name||m.testName||m.key.split('@@')[0])+' '+m.value+(jj.s==='high'?'（偏高）':'（偏低）')});
+ const status=!j.s?'報告沒有參考範圍':j.s==='ok'?'在參考範圍內':j.s==='high'?'偏高':'偏低';
+ const ctx={cat:c.name,age:rep.age||'',weight_kg:rep.weight||null,date:x.date,item:nm+' ('+en+')',value:(x.cap||'')+x.value,unit:x.unit||reg[key]?.unit||'',range:(j.lo??'—')+'–'+(j.hi??'—'),range_is_generic:!!j.g,status,previous:prev?{date:prev.date,value:prev.value}:null,other_abnormal_items_in_same_report:others,owner_note:c.note||''};
+ const ck=JSON.stringify(ctx);
+ const show=t=>modal(head+'<div class="explain-body">'+safe(t).replace(/【([^】]+)】/g,'<b class="explain-h">$1</b>').replace(/\n/g,'<br>')+'</div>'+foot);
+ if(explainCache[ck]){show(explainCache[ck]);return}
+ modal(head+'<p class="muted">AI 正在整理說明，約 20–40 秒…</p>'+foot);
+ try{const t=await LabAI.explain(ctx);explainCache[ck]=t;show(t)}catch(e){modal(head+'<div class="notice">'+safe(e.message||'說明失敗，請稍後再試')+'</div>'+foot)}
+}
+
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const download=(name,blob)=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
 const asJSON=()=>JSON.stringify({meta:{format:'貓奴值班中本機試用資料',date:today,note:'不包含原始影像附件'},data:DB},null,2);
@@ -389,6 +408,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(a==='recognize'){recognizeDoc(b.dataset.id);return}
  if(a==='gometrics'){close();tab='home';render();return}
  if(a==='deldoc'){const d=DB.docs.find(x=>x.id===b.dataset.id);if(!d)return;const rp=DB.reports.find(r=>r.docId===d.id);if(!confirm(rp?'確定刪除這份報告？它匯入的 '+rp.testCount+' 項數據和體重紀錄也會一起刪除，無法復原。':'確定刪除這份檔案？無法復原。'))return;await removeDoc(d.id);return}
+ if(a==='explain'){explainItem(b.dataset.key,b.dataset.doc);return}
  if(a==='cmpall'){cmp.all=!cmp.all;render(false);return}
  if(a==='aiset'){aiDialog();return}
  if(a==='aisave'){const v=$('#ai-key').value.trim();if(v&&!/^sk-ant-/.test(v)){alert('金鑰通常以 sk-ant- 開頭，請確認是否貼對');return}if(!LabAI.setKey(v)){alert('無法儲存設定');return}close();render(false);return}
