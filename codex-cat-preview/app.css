@@ -62,3 +62,6 @@ details.card summary{font-size:13px;font-weight:750;color:#956d60;cursor:pointer
 .petstats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px}.ps-age,.ps-w{font-size:20px;font-weight:800;color:var(--ink)}.wd{font-size:14px;font-weight:700;padding:3px 9px;border-radius:999px}.wd.up{background:#e3f2fd;color:#1565c0}.wd.down{background:#fde8e4;color:#c0392b}.wd.same{background:#eef5ea;color:#2e7d32}
 
 .trend-wrap>summary{cursor:pointer;list-style:none}.trend-wrap>summary::-webkit-details-marker{display:none}
+
+.explain-btn{display:inline-block;margin-top:5px;padding:3px 10px;border:1px solid #d9c3b8;border-radius:999px;background:#fff8f4;color:#8a6a5c;font-size:11px;cursor:pointer}
+.explain-body{line-height:1.75;font-size:14px;margin:10px 0}.explain-h{display:block;margin-top:12px;color:#6f4f42}

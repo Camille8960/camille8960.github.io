@@ -88,7 +88,7 @@ function reportView(){
  const catOf=it=>reg[it.x.key]?.category||LabCore.category(it.x.testName||it.x.key),nameOf=it=>LabCore.zhName(reg[it.x.key]?.name||it.x.testName||it.x.key.split('@@')[0]);
  items.sort((a,b)=>catOf(a).localeCompare(catOf(b),'zh-Hant')||nameOf(a).localeCompare(nameOf(b),'zh-Hant'));
  const bad=items.filter(i=>isBad(i.j)),ok=items.filter(i=>i.j.s==='ok'&&!i.j.g),gen=items.filter(i=>i.j.g&&i.j.s),na=items.filter(i=>!i.j.s);
- const irow=it=>{const {x,j}=it,m=reg[x.key]||{},b=isBad(j);return `<div class="rrow"><div class="rtop"><div class="rname"><b>${safe(nameOf(it))}</b><small>${safe(x.key.split('@@')[0])}・${safe(catOf(it))}</small></div><div class="rval${b?' bad':''}">${safe((x.cap||'')+x.value)} <small>${safe(x.unit||m.unit||'')}</small>${b?`<span class="arrow">${j.s==='high'?'↑':'↓'}</span>`:j.g?(j.s==='ok'?'':`<span class="arrow gray">${j.s==='high'?'↑':'↓'}</span>`):j.s==='ok'?' <span class="thumb">👍</span>':''}</div></div>${rangeBar(num(x.value),j)}<div class="rref">${j.lo!==null||j.hi!==null?(j.g?'通用參考 ':'參考範圍 ')+(j.lo??'—')+'–'+(j.hi??'—')+(j.g?'（報告沒印，非本報告範圍）':''):'這項報告沒有參考範圍'}</div></div>`};
+ const irow=it=>{const {x,j}=it,m=reg[x.key]||{},b=isBad(j);return `<div class="rrow"><div class="rtop"><div class="rname"><b>${safe(nameOf(it))}</b><small>${safe(x.key.split('@@')[0])}・${safe(catOf(it))}</small><button class="explain-btn" type="button" data-action="explain" data-key="${safe(x.key)}" data-doc="${safe(x.sourceDoc)}">這項是什麼？</button></div><div class="rval${b?' bad':''}">${safe((x.cap||'')+x.value)} <small>${safe(x.unit||m.unit||'')}</small>${b?`<span class="arrow">${j.s==='high'?'↑':'↓'}</span>`:j.g?(j.s==='ok'?'':`<span class="arrow gray">${j.s==='high'?'↑':'↓'}</span>`):j.s==='ok'?' <span class="thumb">👍</span>':''}</div></div>${rangeBar(num(x.value),j)}<div class="rref">${j.lo!==null||j.hi!==null?(j.g?'通用參考 ':'參考範圍 ')+(j.lo??'—')+'–'+(j.hi??'—')+(j.g?'（報告沒印，非本報告範圍）':''):'這項報告沒有參考範圍'}</div></div>`};
  const sec=(t,list,open,cls)=>list.length?`<details class="card rsec ${cls}"${open?' open':''}><summary>${t}（${list.length} 項）</summary>${list.map(irow).join('')}</details>`:'';
  const chips=reps.map(x=>`<button class="chip${x.id===r.id?' on':''}" data-action="pickrep" data-id="${safe(x.id)}">${safe(x.date)}</button>`).join('');
  return `<div class="card rep-head"><div class="flex"><b>選擇檢驗日期</b><button class="btn soft small" data-goto="records">＋ 上傳新報告</button></div><div class="rep-chips">${chips}</div>
@@ -111,7 +111,7 @@ function compareSection(){
  list.sort((a,b)=>(isBad(b.jn)-isBad(a.jn))||(isBad(b.jp)-isBad(a.jp))||nameOf(a.k).localeCompare(nameOf(b.k),'zh-Hant'));
  const md=d=>safe(d.slice(5).replace('-','/')),fmt=r=>safe((r.cap||'')+r.value);
  const row=({k,p,n,jp,jn})=>{const v=verdict(p,n,reg[k]),d=n.value-p.value,dd=Math.abs(d)<1e-9?'':(d>0?'▲ ':'▼ ')+Math.abs(Math.round(d*1000)/1000);
-  return `<div class="cmp-row"><div class="cmp-name"><b>${safe(nameOf(k))}</b><small>${safe(k.split('@@')[0])}・${safe(n.unit||p.unit||'')}</small></div><div class="${isBad(jp)?'bad':''}">${fmt(p)}</div><div class="${isBad(jn)?'bad':''}"><b>${fmt(n)}</b>${dd?`<small class="d ${v.c}">${dd}</small>`:''}</div><div><span class="status ${v.c}">${v.t}</span></div></div>`};
+  return `<div class="cmp-row"><div class="cmp-name"><b>${safe(nameOf(k))}</b><small>${safe(k.split('@@')[0])}・${safe(n.unit||p.unit||'')}</small><button class="explain-btn" type="button" data-action="explain" data-key="${safe(n.key)}" data-doc="${safe(n.sourceDoc)}">這項是什麼？</button></div><div class="${isBad(jp)?'bad':''}">${fmt(p)}</div><div class="${isBad(jn)?'bad':''}"><b>${fmt(n)}</b>${dd?`<small class="d ${v.c}">${dd}</small>`:''}</div><div><span class="status ${v.c}">${v.t}</span></div></div>`};
  const opt=x=>reps.slice().reverse().map(r=>`<option value="${safe(r.id)}"${r.id===x.id?' selected':''}>${safe(r.date)}（${r.testCount||0}項）</option>`).join('');
  const onlyN=[...B.keys()].filter(k=>!A.has(k)).length,onlyO=[...A.keys()].filter(k=>!B.has(k)).length;
  const focus=list.filter(x=>isBad(x.jn)||isBad(x.jp)).slice(0,8);
@@ -232,6 +232,25 @@ function play(k){const o=prepare(k);if(!o)return;const {sprite,pts,move}=o,s=spr
 function seat(k){const o=prepare(k);if(!o)return;o.move(o.pts.at(-1));o.sprite.className='cat-sprite worse sitting'}
 function modal(html){$('#dialogRoot').innerHTML=`<div class="dialog-backdrop"><div class="dialog">${html}</div></div>`}
 function close(){ $('#dialogRoot').innerHTML='' }
+const explainCache={};
+async function explainItem(key,docId){
+ const reg=registry(),x=DB.metrics.find(m=>m.cat===active&&m.key===key&&m.sourceDoc===docId);if(!x)return;
+ const nm=LabCore.zhName(reg[key]?.name||x.testName||key.split('@@')[0]),en=key.split('@@')[0];
+ const head=`<div class="flex"><strong>${safe(nm.includes(en)?nm:nm+'（'+en+'）')}</strong><button class="dialog-close close">關閉</button></div>`;
+ const foot='<div class="notice">AI 說明只是幫你看懂數字，不是診斷。用藥、飲食或看診決定，請以獸醫判讀為準。</div>';
+ if(LabAI.mode()!=='key'){modal(head+'<p>要看 AI 說明，需要先設定 API 金鑰（和辨識報告用同一組）。</p><button class="btn" data-action="aiset">設定 AI</button>'+foot);return}
+ const j=judge(x,reg),rep=DB.reports.find(r=>r.docId===docId)||{},c=pet();
+ const prev=DB.metrics.filter(m=>m.cat===active&&m.key===key&&m.date<x.date).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const others=DB.metrics.filter(m=>m.cat===active&&m.sourceDoc===docId&&m.key!==key&&isBad(judge(m,reg))).map(m=>{const jj=judge(m,reg);return LabCore.zhName(reg[m.key]?.name||m.testName||m.key.split('@@')[0])+' '+m.value+(jj.s==='high'?'（偏高）':'（偏低）')});
+ const status=!j.s?'報告沒有參考範圍':j.s==='ok'?'在參考範圍內':j.s==='high'?'偏高':'偏低';
+ const ctx={cat:c.name,age:rep.age||'',weight_kg:rep.weight||null,date:x.date,item:nm+' ('+en+')',value:(x.cap||'')+x.value,unit:x.unit||reg[key]?.unit||'',range:(j.lo??'—')+'–'+(j.hi??'—'),range_is_generic:!!j.g,status,previous:prev?{date:prev.date,value:prev.value}:null,other_abnormal_items_in_same_report:others,owner_note:c.note||''};
+ const ck=JSON.stringify(ctx);
+ const show=t=>modal(head+'<div class="explain-body">'+safe(t).replace(/【([^】]+)】/g,'<b class="explain-h">$1</b>').replace(/\n/g,'<br>')+'</div>'+foot);
+ if(explainCache[ck]){show(explainCache[ck]);return}
+ modal(head+'<p class="muted">AI 正在整理說明，約 10–20 秒…</p>'+foot);
+ try{const t=await LabAI.explain(ctx);explainCache[ck]=t;show(t)}catch(e){modal(head+'<div class="notice">'+safe(e.message||'說明失敗，請稍後再試')+'</div>'+foot)}
+}
+
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const download=(name,blob)=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
 const asJSON=()=>JSON.stringify({meta:{format:'貓奴值班中本機試用資料',date:today,note:'不包含原始影像附件'},data:DB},null,2);
@@ -389,6 +408,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(a==='recognize'){recognizeDoc(b.dataset.id);return}
  if(a==='gometrics'){close();tab='home';render();return}
  if(a==='deldoc'){const d=DB.docs.find(x=>x.id===b.dataset.id);if(!d)return;const rp=DB.reports.find(r=>r.docId===d.id);if(!confirm(rp?'確定刪除這份報告？它匯入的 '+rp.testCount+' 項數據和體重紀錄也會一起刪除，無法復原。':'確定刪除這份檔案？無法復原。'))return;await removeDoc(d.id);return}
+ if(a==='explain'){explainItem(b.dataset.key,b.dataset.doc);return}
  if(a==='cmpall'){cmp.all=!cmp.all;render(false);return}
  if(a==='aiset'){aiDialog();return}
  if(a==='aisave'){const v=$('#ai-key').value.trim();if(v&&!/^sk-ant-/.test(v)){alert('金鑰通常以 sk-ant- 開頭，請確認是否貼對');return}if(!LabAI.setKey(v)){alert('無法儲存設定');return}close();render(false);return}

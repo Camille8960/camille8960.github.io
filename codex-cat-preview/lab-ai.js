@@ -91,11 +91,37 @@ async function viaBackend(files){
   return normalize({date:d.date,clinic:d.clinic,items:(d.metrics||[]).map(m=>({name:m.k,value:m.value,cap:m.cap,unit:m.unit,lo:m.lo,hi:m.hi}))});
 }
 
+
+const EXPLAIN_PROMPT=`你是經驗豐富的貓專科獸醫，正在對一位不懂專業術語的飼主，解釋貓咪檢驗報告上的「一個項目」。請只用繁體中文、口語白話；一定要用到的術語要順手解釋。依下面四段回答，每段用【標題】開頭，總共不超過 350 字：
+【這項在看什麼】用一兩句講這個檢驗反映身體哪個部分。
+【這次的數字代表什麼】對照參考範圍與上次數值（若有），說明偏高、偏低或正常的意思。若範圍是通用值（range_is_generic 為 true），要提醒各醫院儀器不同，只供參考。若同份報告還有其他異常項目，可以說明它們合起來可能的意義。
+【常見原因】列出貓常見的幾種可能原因，不要斷定是哪一種。
+【你可以注意什麼】日常觀察重點（食慾、飲水、尿量、精神、體重等），以及什麼情況要盡快回診，最後給一個可以問獸醫的問題。
+規則：不要下診斷，不要叫飼主自行停藥、換藥或調整劑量；數字很極端時請建議盡快聯絡獸醫；資料不足就直說，不要編造。以下是資料（JSON）：`;
+async function explain(ctx){
+  const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),60000);
+  let res;
+  try{
+    res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctrl.signal,
+      headers:{'content-type':'application/json','x-api-key':cfg().apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:MODEL,max_tokens:1500,messages:[{role:'user',content:EXPLAIN_PROMPT+'\n'+JSON.stringify(ctx)}]})});
+  }catch(e){throw new Error(e.name==='AbortError'?'AI 說明逾時，請再試一次':'連不上 AI 服務，請檢查網路')}finally{clearTimeout(t)}
+  let j;try{j=await res.json()}catch(e){throw new Error('AI 服務回傳異常（'+res.status+'）')}
+  if(!res.ok){
+    if(res.status===401)throw new Error('API 金鑰不正確，請到「AI 辨識設定」重新貼上');
+    if(res.status===429)throw new Error('AI 服務暫時太忙或額度用完，請稍後再試');
+    throw new Error('AI 說明失敗：'+((j.error&&j.error.message)||res.status));
+  }
+  const out=(j.content||[]).map(c=>c.text||'').join('').trim();
+  if(!out)throw new Error('AI 沒有回傳內容，請再試一次');
+  return out;
+}
+
 async function read(files){
   const m=mode();
   if(m==='key')return viaKey(files);
   if(m==='backend')return viaBackend(files);
   throw new Error('NO_AI');
 }
-root.LabAI={mode,read,setKey,hasKey:()=>!!cfg().apiKey,keyTail:()=>{const k=cfg().apiKey||'';return k?'…'+k.slice(-4):''}};
+root.LabAI={mode,read,explain,setKey,hasKey:()=>!!cfg().apiKey,keyTail:()=>{const k=cfg().apiKey||'';return k?'…'+k.slice(-4):''}};
 })(window);
