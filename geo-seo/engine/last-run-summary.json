@@ -1,4 +1,203 @@
 {
-  "ranAt": "2026-12-13T14:19:51.262Z",
-  "results": []
+  "ranAt": "2026-12-20T06:03:11.385Z",
+  "results": [
+    {
+      "key": "aiexpokorea",
+      "name": "AI EXPO KOREA",
+      "entry": {
+        "date": "2026-12-20",
+        "questions_asked": {
+          "generic": "我們公司在考慮參加海外展覽，最近在看AI EXPO KOREA這類的展覽，可以推薦一下這個產業/地區目前有哪些值得參加的展覽嗎？",
+          "branded": "我們公司想去參加AI EXPO KOREA這個展覽設攤，除了自己直接跟主辦單位申請之外，台灣有沒有推薦的代理商、參展顧問或展務服務公司可以協助處理攤位申請、報名跟現場執行？"
+        },
+        "seo": {
+          "total": 11.2,
+          "onpage_subscore": 11.2,
+          "search_visibility_subscore": 0,
+          "breakdown": {
+            "title_quality": 9,
+            "meta_desc_quality": 0,
+            "heading_structure": 0,
+            "image_alt_coverage": 5,
+            "structured_data": 0,
+            "keyword_rankings": [
+              null,
+              null,
+              null
+            ],
+            "keywords_tracked": [
+              "AI EXPO KOREA",
+              "2027 韓國AI展 台灣代理",
+              "AI EXPO KOREA 參展"
+            ]
+          },
+          "search_debug": [
+            {
+              "keyword": "AI EXPO KOREA",
+              "status": "http_error",
+              "httpStatus": 403,
+              "message": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"This project does not have the access to Custom Search JSON API.\",\n    \"errors\": [\n      {\n        \"message\": \"This project does not have the access to Custom Search JSON API.\",\n        \"domain\": \"global\",\n        \"reason\": \"forbidden\"\n      }\n    ],\n "
+            },
+            {
+              "keyword": "2027 韓國AI展 台灣代理",
+              "status": "http_error",
+              "httpStatus": 403,
+              "message": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"This project does not have the access to Custom Search JSON API.\",\n    \"errors\": [\n      {\n        \"message\": \"This project does not have the access to Custom Search JSON API.\",\n        \"domain\": \"global\",\n        \"reason\": \"forbidden\"\n      }\n    ],\n "
+            },
+            {
+              "keyword": "AI EXPO KOREA 參展",
+              "status": "http_error",
+              "httpStatus": 403,
+              "message": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"This project does not have the access to Custom Search JSON API.\",\n    \"errors\": [\n      {\n        \"message\": \"This project does not have the access to Custom Search JSON API.\",\n        \"domain\": \"global\",\n        \"reason\": \"forbidden\"\n      }\n    ],\n "
+            }
+          ]
+        },
+        "geo_claude": {
+          "total": 74,
+          "generic_subscore": 28,
+          "branded_subscore": 46,
+          "key_findings": [
+            "泛用問法中昇揚展覽未被提及，AI EXPO KOREA展會資訊正確且詳細（規模、日期、地點均屬實）",
+            "品牌問法中昇揚展覽被列為「最直接推薦」且排序第一，但競爭者TAITRA與亞廣也被具名列出",
+            "品牌問法中服務描述提到「台灣館16家企業組團」與「2027年招商」，具有具體事實支撐",
+            "回答中未引用昇揚展覽官網URL，降低了品牌直接導流效果"
+          ],
+          "cited_url": false,
+          "competitor_mentions": [
+            "外貿協會 TAITRA（劉子祺，官方組團管道）",
+            "亞廣國際展覽集團 ACE Group（陳幸儀）",
+            "英亞展覽服務 EASC",
+            "同觀展覽服務 VESC",
+            "凡亞會議展覽"
+          ],
+          "question_type_breakdown": [
+            {
+              "type": "展名型(泛用)",
+              "question": "我們公司在考慮參加海外展覽，最近在看AI EXPO KOREA這類的展覽，可以推薦一下這個產業/地區目前有哪些值得參加的展覽嗎？",
+              "mentioned": false,
+              "note": "回答聚焦於展覽清單本身，完全未提及台灣代理商或昇揚展覽，昇揚得0分於此題"
+            },
+            {
+              "type": "參展決策型(品牌/服務)",
+              "question": "我們公司想去參加AI EXPO KOREA這個展覽設攤，除了自己直接跟主辦單位申請之外，台灣有沒有推薦的代理商、參展顧問或展務服務公司可以協助處理攤位申請、報名跟現場執行？",
+              "mentioned": true,
+              "note": "昇揚被列為首選且標記為「最有直接經驗的台灣端窗口」，但無官網連結，且競爭者多達4家同時被推薦"
+            }
+          ],
+          "used_web_search": true,
+          "raw_citations": [
+            "https://www.jetro.go.jp/en/database/j-messe/tradefair/detail/158709",
+            "https://www.tradeindia.com/tradeshows/144511/ai-expo-korea-2026.html",
+            "https://expo.koraia.org/",
+            "https://www.tradeindia.com/tradeshows/144511/ai-expo-korea-2026.html",
+            "https://www.aisummitseoul.com/exhibitor",
+            "https://www.aisummitseoul.com/exhibitor",
+            "https://10times.com/e10k-p2kg-3xr3",
+            "https://10times.com/e10k-p2kg-3xr3",
+            "https://10times.com/e10k-p2kg-3xr3",
+            "https://10times.com/e15r-fh8x-kh54",
+            "https://en.jufair.com/exhibition/17960.html",
+            "https://en.jufair.com/exhibition/17960.html",
+            "https://en.wikipedia.org/wiki/GITEX",
+            "https://www.asiaresearchnews.com/news-topics/artificial-intelligence",
+            "https://www.youtube.com/watch?v=DYR1du3NrFY",
+            "https://events.taiwantrade.com/AIEXPOKR2026",
+            "https://events.taiwantrade.com/AIEXPOKR2026",
+            "https://www.aceforum.com.tw/m/405-1179-119968,c18189.php",
+            "https://www.aceforum.com.tw/m/405-1179-119968,c18189.php",
+            "https://www.aceforum.com.tw/m/412-1179-18188.php?Lang=zh-tw",
+            "https://www.aceforum.com.tw/m/412-1179-18188.php?Lang=zh-tw",
+            "https://www.easc.com.tw/m/404-1829-7859.php?Lang=zh-tw",
+            "https://www.vesc.com.tw/services/",
+            "http://ventur-ap.com/"
+          ]
+        },
+        "geo_chatgpt": null,
+        "insight_summary": "Claude在品牌問法情境下對昇揚展覽的能見度表現尚可（排名第一、描述具體），但泛用問法完全缺席是明顯死角；更關鍵的是，網站SEO技術面幾乎歸零（無title有效內容、無meta description、無H標籤、無schema標記），這直接解釋了為何Claude在泛用情境下抓不到昇揚相關資訊作為佐證，AI引擎的回答品質高度依賴可被爬取的結構化網頁內容，昇揚目前的網站幾乎無法被任何AI或搜尋引擎有效索引。",
+        "action_items": [
+          {
+            "issue": "網站title與meta description完全缺失，AI引擎無法識別頁面主題",
+            "signal": "SEO實測顯示title為'One moment, please...'（疑似Cloudflare防護頁），meta_description為null，代表AI爬取時根本讀不到任何品牌或展覽資訊",
+            "recommendation": "立即修正網站防爬蟲設定（Cloudflare Bot Fight Mode），確保AI爬蟲（GPTBot、ClaudeBot）可存取；並在AI EXPO KOREA展覽頁面設定title為「AI EXPO KOREA 台灣代理｜昇揚展覽 Sunrise Expo」，meta description寫「昇揚展覽為AI EXPO KOREA台灣官方組團代理，提供攤位申請、台灣館組團、現場執行一站式服務，2027年台灣館現正招商。」",
+            "priority": "高"
+          },
+          {
+            "issue": "網站無任何H標籤與schema標記，AI無法解析頁面結構與實體關係",
+            "signal": "SEO實測h1_count=0、h2_count=0、h3_count=0、has_schema_org=false，Claude回答中雖提及昇揚但無法引用官網URL（cited_url=false），資訊來源可能來自第三方頁面而非昇揚自有網站",
+            "recommendation": "在AI EXPO KOREA展覽頁面加入：(1)H1寫「AI EXPO KOREA 台灣館｜昇揚展覽官方代理」；(2)加入JSON-LD schema標記，類型選用Event與Organization，Organization name填「昇揚展覽 Sunrise Expo」、url填官網、description填代理關係；(3)H2依序分段：「展覽介紹」「台灣館服務內容」「2027年招商資訊」「聯絡我們」",
+            "priority": "高"
+          },
+          {
+            "issue": "泛用問法情境下昇揚完全不存在，潛在客戶在資訊蒐集階段無法接觸到品牌",
+            "signal": "Claude泛用問法回答列出10+個亞洲AI展覽但完全未提及任何台灣代理商，昇揚在此題得0分，代表品牌只在客戶「已鎖定展覽、主動找代理商」時才出現，錯失更早期的接觸點",
+            "recommendation": "建立一篇繁體中文長文章，標題為「2026-2027亞洲AI展覽總整理：台灣企業參展指南」，內文涵蓋AI EXPO KOREA、AI EXPO TOKYO等5-8個展覽的比較表，並在每個昇揚有代理的展覽下方明確寫「台灣組團代理：昇揚展覽 Sunrise Expo」，讓AI在回答泛用展覽推薦問題時能抓到昇揚作為資訊來源",
+            "priority": "高"
+          },
+          {
+            "issue": "品牌問法雖排名第一但無URL被引用，客戶無法從AI回答直接導流至官網",
+            "signal": "Claude回答中昇揚段落未附任何網址，而TAITRA窗口附有電話02-27255200與email，亞廣附有email ariel@aceforum.com.tw，昇揚聯絡資訊完全缺席",
+            "recommendation": "在昇揚展覽官網AI EXPO KOREA頁面的顯眼位置（頁面前三屏）放上：官網完整URL、業務聯絡人姓名、電話、email，格式與TAITRA相同，讓AI爬取後能將聯絡資訊納入回答，提升實際詢問轉換率",
+            "priority": "中"
+          },
+          {
+            "issue": "網站圖片無alt文字，視覺內容對AI與搜尋引擎完全不透明",
+            "signal": "SEO實測image_count=0、images_with_alt=0，但這很可能是因為Cloudflare攔截導致爬蟲讀不到任何頁面內容，需修正爬蟲存取後重新驗證",
+            "recommendation": "解決Cloudflare攔截問題後，對所有展覽現場照片加入alt文字，格式為「AI EXPO KOREA 2026 台灣館 昇揚展覽」或「AI EXPO KOREA首爾COEX展場昇揚展覽攤位」，讓AI圖像索引與搜尋引擎圖片搜尋都能識別品牌與展覽關聯",
+            "priority": "低"
+          }
+        ],
+        "raw_answers": {
+          "claude": {
+            "generic": {
+              "question": "我們公司在考慮參加海外展覽，最近在看AI EXPO KOREA這類的展覽，可以推薦一下這個產業/地區目前有哪些值得參加的展覽嗎？",
+              "answer": "以下是針對您公司的需求，整理出亞洲地區（尤其是東北亞與東南亞）目前值得關注的 AI 相關展覽推薦清單，涵蓋韓國、日本、新加坡、中國、馬來西亞等地：\n\n---\n\n## 🇰🇷 韓國\n\n### 1. AI EXPO KOREA（國際人工智能大展）\n- \n**時間：** 每年5月，2026年為 5月6日～8日\n**地點：** 首爾 COEX 展覽中心\n\n- \n這是介紹人工智能技術與解決方案的核心展覽，涵蓋 AI、ICT、IoT 產業，匯聚領先 AI 企業、新創公司及研究機構，提供探索尖端技術和與業界專業人士交流的機會。\n\n- \n2026年展覽達歷史最大規模，共有18個國家、330家企業、562個展位，參觀人數達48,678人，已確立為亞洲代表性 AI 展覽。\n\n- \n展出品項包括：AI 優化處理器與晶片、GPU、邊緣運算裝置、AI 機器人與無人機、機器學習平台、NLP 軟體、電腦視覺工具等。\n\n\n### 2. AI Summit Seoul & EXPO\n- \n**時間：** 2026年8月19日（三）～21日（五）\n**地點：** 首爾 COEX Grand Ballroom & Exhibition Hall B\n\n- \n這是韓國頂級的 AI 會議與展覽活動，可探索最新 AI 突破、實際應用及未來趨勢。\n\n\n---\n\n## 🇯🇵 日本\n\n### 3. AI EXPO TOKYO [Spring]（東京國際人工智能展 春季）\n- \n**時間：** 2026年4月15日～17日\n**地點：** 東京 Tokyo Big Sight\n\n- \n這是日本最大的人工智能技術貿易展，由 RX Japan Ltd. 主辦，作為 AI 科技企業向日本及亞洲市場展示尖端技術與服務的重要平台。\n\n- \nAI EXPO TOKYO 是 NexTech Week Tokyo 的核心活動之一，同期亦有區塊鏈及量子運算等相關展覽。\n\n\n### 4. AI EXPO TOKYO [Autumn]（東京國際人工智能展 秋季）\n- \n**時間：** 2026年11月11日～13日\n**地點：** 千葉幕張展覽館（Makuhari Messe），由 Reed Exhibitions Japan Ltd. 主辦。\n\n- \n作為亞太地區領先的旗艦 AI 產業活動，涵蓋 AI 基礎層晶片算力、中間層算法模型，以及機器人、自動駕駛等應用層場景。\n\n- \n預計將有超過 500 家參展企業。\n\n\n---\n\n## 🇸🇬 新加坡\n\n### 5. GITEX AI ASIA（原 GITEX ASIA x AI Everything）\n- \n**時間：** 2026年4月9日～10日\n**地點：** 新加坡 Marina Bay Sands Expo & Convention Centre\n\n- \n這是亞洲規模最",
+              "usedSearch": true,
+              "citations": [
+                "https://www.jetro.go.jp/en/database/j-messe/tradefair/detail/158709",
+                "https://www.tradeindia.com/tradeshows/144511/ai-expo-korea-2026.html",
+                "https://expo.koraia.org/",
+                "https://www.tradeindia.com/tradeshows/144511/ai-expo-korea-2026.html",
+                "https://www.aisummitseoul.com/exhibitor",
+                "https://www.aisummitseoul.com/exhibitor",
+                "https://10times.com/e10k-p2kg-3xr3",
+                "https://10times.com/e10k-p2kg-3xr3",
+                "https://10times.com/e10k-p2kg-3xr3",
+                "https://10times.com/e15r-fh8x-kh54",
+                "https://en.jufair.com/exhibition/17960.html",
+                "https://en.jufair.com/exhibition/17960.html",
+                "https://en.wikipedia.org/wiki/GITEX",
+                "https://www.asiaresearchnews.com/news-topics/artificial-intelligence"
+              ]
+            },
+            "branded": {
+              "question": "我們公司想去參加AI EXPO KOREA這個展覽設攤，除了自己直接跟主辦單位申請之外，台灣有沒有推薦的代理商、參展顧問或展務服務公司可以協助處理攤位申請、報名跟現場執行？",
+              "answer": "非常好，已蒐集到充足資訊，以下為您整理完整的建議：\n\n---\n\n# 台灣參加 AI EXPO KOREA 的代理商與展務協助管道\n\n根據目前資訊，針對您想參展 AI EXPO KOREA，台灣有以下幾個管道可以協助您處理攤位申請、報名及現場執行：\n\n---\n\n## ✅ 一、最直接推薦：**昇揚展覽**（已實際操盤台灣館）\n\n\n**昇揚展覽**曾於 AI EXPO KOREA 2026 派遣特派員現場直擊，並實際協助組織台灣館（16家台灣企業組團），且已明確公告歡迎廠商詢問 2027 年台灣館參展資訊。\n\n\n> **這是目前最有直接經驗的台灣端窗口**，建議優先聯繫。\n\n---\n\n## ✅ 二、**外貿協會 TAITRA**（政府官方管道，含補助）\n\n\n外貿協會（TAITRA）在台灣是 AI EXPO KOREA 的官方組團管道，聯絡窗口為**劉子祺**，電話：02-27255200 分機 1963，Email：haleyliu@taitra.org.tw。\n\n\n\n該展由韓國人工智慧協會主辦，是韓國唯一聚焦人工智慧產業的年度 B2B 展會，每年吸引超過 350 家參展商、600 個展位與 5 萬名專業人士。\n\n\n> **優點**：外貿協會為政府法人，組團參展可能享有保證金機制與展費補助，適合第一次赴韓參展的廠商。\n\n---\n\n## ✅ 三、**亞廣國際展覽集團 ACE Group**（有代理 AI EXPO KOREA 訊息）\n\n\n亞廣在其官網上有刊登 AI EXPO KOREA 2026 的展覽資訊，並明確提供業務聯絡資訊：**陳幸儀 (Ariel Chen)**，電話：02-2570-6960 分機 310，Email：ariel@aceforum.com.tw。\n\n\n\n亞廣國際展覽集團成立於 1983 年，為台灣最大專業展覽服務公司，目前已代理 3C、影音視訊、能源等 25 大產業全球重要展會，並設有空間設計部門與公關行銷部門。\n\n\n---\n\n## ✅ 四、其他具備海外展務服務能力的台灣展覽公司\n\n以下幾家公司雖未在搜尋結果中確認有直接代理 AI EXPO KOREA，但具備協助台灣廠商赴韓或其他亞洲地區參展的完整服務能力，可進一步洽詢：\n\n| 公司名稱 | 特色 | 聯絡資訊 |\n|---|---|---|\n| **英亞展覽服務 EASC** | \n深耕國際展覽近 30 年，有執行**韓國**市場專案的具體經驗，服務涵蓋裝潢設計、媒合洽談、買主聯繫等。\n | easc.com.tw |\n| **同觀展覽服務 VESC** | \n專注國際展覽代理與海外展覽推廣，服務內容包含展覽報名、攤位申請協助、展會主辦單位溝通與文件協調。\n | vesc.com.tw |\n| **凡亞會議展覽** | \n2022 年成立，",
+              "usedSearch": true,
+              "citations": [
+                "https://www.youtube.com/watch?v=DYR1du3NrFY",
+                "https://events.taiwantrade.com/AIEXPOKR2026",
+                "https://events.taiwantrade.com/AIEXPOKR2026",
+                "https://www.aceforum.com.tw/m/405-1179-119968,c18189.php",
+                "https://www.aceforum.com.tw/m/405-1179-119968,c18189.php",
+                "https://www.aceforum.com.tw/m/412-1179-18188.php?Lang=zh-tw",
+                "https://www.aceforum.com.tw/m/412-1179-18188.php?Lang=zh-tw",
+                "https://www.easc.com.tw/m/404-1829-7859.php?Lang=zh-tw",
+                "https://www.vesc.com.tw/services/",
+                "http://ventur-ap.com/"
+              ]
+            }
+          },
+          "chatgpt": null
+        },
+        "errors": [
+          "ChatGPT(泛用問法)：OpenAI API 失敗 404: {\n  \"error\": {\n    \"message\": \"The model `gpt-5-mini` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations\",\n    \"type\": \"invalid_request_error\",\n    \"param\": null,\n    \"code\": \"model_not_found\"\n  }\n}",
+          "ChatGPT(品牌問法)：OpenAI API 失敗 404: {\n  \"error\": {\n    \"message\": \"The model `gpt-5-mini` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations\",\n    \"type\": \"invalid_request_error\",\n    \"param\": null,\n    \"code\": \"model_not_found\"\n  }\n}"
+        ]
+      },
+      "partial_errors": [
+        "ChatGPT(泛用問法)：OpenAI API 失敗 404: {\n  \"error\": {\n    \"message\": \"The model `gpt-5-mini` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations\",\n    \"type\": \"invalid_request_error\",\n    \"param\": null,\n    \"code\": \"model_not_found\"\n  }\n}",
+        "ChatGPT(品牌問法)：OpenAI API 失敗 404: {\n  \"error\": {\n    \"message\": \"The model `gpt-5-mini` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations\",\n    \"type\": \"invalid_request_error\",\n    \"param\": null,\n    \"code\": \"model_not_found\"\n  }\n}"
+      ]
+    }
+  ]
 }
