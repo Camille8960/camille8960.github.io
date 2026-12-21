@@ -131,6 +131,7 @@ footer{margin-top:20px;color:var(--mute);font-size:12px}
       <div class="lbl">想追蹤的地區（可複選，不選＝全部）</div><div class="chips" id="c_region"></div>
       <div class="lbl">產業（可複選，不選＝全部）</div><div class="chips" id="c_industry"></div>
       <input name="keywords" placeholder="其他關鍵字（選填，例：食品展、東京、AI）">
+      <label class="consent"><input type="checkbox" name="remind"> 截止前 10 天提醒我（選填）</label>
       <label class="consent"><input type="checkbox" name="consent" required> 我同意昇揚展覽使用我的 Email 寄送補助通知，之後可隨時退訂。</label>
       <div class="btns"><button type="submit" id="subbtn">送出</button><a class="line" href="https://line.me/R/ti/p/@387dfrbm" target="_blank" rel="noopener"><span class="wide">也可以</span>用 LINE 訂閱</a></div>
       <div id="submsg"></div>
@@ -2607,7 +2608,7 @@ function lineText(){
   const f = $("subform");
   const pick = [...f.querySelectorAll("input[name=region]:checked, input[name=industry]:checked")].map(x => x.value);
   if(f.keywords.value.trim()) pick.push(f.keywords.value.trim().slice(0,30));
-  return "訂閱補助：" + (pick.join("、") || "全部");
+  return "訂閱補助：" + (pick.join("、") || "全部") + (f.remind.checked ? "、截止提醒" : "");
 }
 function copyText(t){
   const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;top:0;left:0;opacity:0";
@@ -2635,7 +2636,7 @@ chips("c_industry","industry",[...new Set(PROGRAMS.flatMap(p=>p.industries||[]))
 $("subform").addEventListener("submit", async e => {
   e.preventDefault(); const f = e.target, m = $("submsg"), b = $("subbtn");
   const pick = n => [...f.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value).join("、");
-  const body = JSON.stringify({email:f.email.value.trim(), regions:pick("region"), industries:pick("industry"), keywords:f.keywords.value.trim(), page:location.href});
+  const body = JSON.stringify({email:f.email.value.trim(), regions:pick("region"), industries:pick("industry"), keywords:f.keywords.value.trim(), remind:f.remind.checked, page:location.href});
   const c = picked(); b.disabled = true; m.textContent = "送出中…";
   try{
     if(!SUB_URL) throw new Error("no endpoint");
